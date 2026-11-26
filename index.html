@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recuperação de Sociologia · 2º ano</title>
+<meta name="description" content="Plataforma interativa de preparação para a prova de recuperação de Sociologia do 2º ano do Ensino Médio.">
+<style>:root{
+  --bg:#f6f2ea;--surface:#ffffff;--surface2:#faf7f1;--ink:#1c2233;--muted:#586075;--line:#e4ddcf;
+  --primary:#3a3fb4;--primary-ink:#ffffff;--primary-soft:#e8e9fb;
+  --ok:#17794f;--ok-soft:#dff3e8;--bad:#b3361f;--bad-soft:#fbe4de;--warn:#9a6700;--warn-soft:#fdf0cf;
+  --c02:#0b7f84;--c04:#b83a63;--c05:#6d46c8;--c08:#a8700a;--c09:#2562c9;--c12:#2a8a53;
+  --shadow:0 1px 2px rgba(28,34,51,.06),0 6px 20px rgba(28,34,51,.06);
+  --r:16px;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12141c;--surface:#1b1f2c;--surface2:#222738;--ink:#eceff8;--muted:#a3abc0;--line:#2f3550;
+  --primary:#8b90ff;--primary-ink:#10122b;--primary-soft:#272a52;
+  --ok:#4fd195;--ok-soft:#173a2b;--bad:#ff8d75;--bad-soft:#40201a;--warn:#f2c14e;--warn-soft:#3b3015;
+  --c02:#3cc7cc;--c04:#ff7aa3;--c05:#b496ff;--c08:#f0b44a;--c09:#74a6ff;--c12:#5fd18a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);}}
+:root[data-theme="dark"]{
+  --bg:#12141c;--surface:#1b1f2c;--surface2:#222738;--ink:#eceff8;--muted:#a3abc0;--line:#2f3550;
+  --primary:#8b90ff;--primary-ink:#10122b;--primary-soft:#272a52;
+  --ok:#4fd195;--ok-soft:#173a2b;--bad:#ff8d75;--bad-soft:#40201a;--warn:#f2c14e;--warn-soft:#3b3015;
+  --c02:#3cc7cc;--c04:#ff7aa3;--c05:#b496ff;--c08:#f0b44a;--c09:#74a6ff;--c12:#5fd18a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);padding-bottom:84px}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,5vw,2.3rem)} h2{font-size:1.35rem} h3{font-size:1.1rem}
+p{margin:0 0 .8em} a{color:var(--primary)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:8px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:58px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center;flex:1;min-width:0}
+.brand span.logo{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--primary);color:var(--primary-ink);font-size:1rem}
+.brand small{display:block;font:500 .72rem var(--sans);color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.brand>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:480px){.brand small,.lv{display:none}.brand>span:last-child{font-size:.9rem}.pill{padding:4px 9px;font-size:.8rem}.top .wrap{gap:8px}}
+.iconbtn{border:1px solid var(--line);background:var(--surface);border-radius:12px;width:40px;height:40px;display:grid;place-items:center}
+
+/* navegação */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav ul{display:flex;list-style:none;margin:0;padding:0;max-width:980px;margin-inline:auto}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:600;min-height:56px}
+.nav a svg{width:22px;height:22px}
+.nav a[aria-current="page"]{color:var(--primary)}
+.nav a[aria-current="page"] svg{transform:translateY(-1px)}
+@media(min-width:760px){
+  body{padding-bottom:0}
+  .nav{position:sticky;top:58px;bottom:auto;border-top:0;border-bottom:1px solid var(--line);background:var(--bg)}
+  .nav a{flex-direction:row;justify-content:center;gap:8px;font-size:.92rem;min-height:46px}
+}
+
+main{padding:22px 0 40px;outline:none}
+.sec{margin:26px 0}
+.eyebrow{font:700 .74rem var(--sans);text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 6px}
+
+/* cartões */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 16px;font-weight:650;min-height:44px;text-decoration:none;color:var(--ink);transition:transform .08s,background .15s}
+.btn:hover{background:var(--surface2)} .btn:active{transform:scale(.98)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff} .btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.ghost{background:transparent} .btn.sm{min-height:36px;padding:6px 12px;font-size:.88rem}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 .74rem var(--sans);padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--cc,var(--primary)) 14%,transparent);color:var(--cc,var(--primary));border:1px solid color-mix(in srgb,var(--cc,var(--primary)) 35%,transparent)}
+.chip.filter{text-decoration:none;cursor:pointer;background:var(--surface);color:var(--ink);border-color:var(--line);font-size:.82rem;padding:7px 13px;min-height:36px}
+.chip.filter[aria-pressed="true"]{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+
+/* hero */
+.hero{display:grid;gap:18px;grid-template-columns:1fr;align-items:center;background:linear-gradient(135deg,var(--primary) 0%,#5b3fb0 100%);color:#fff;border-radius:22px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero h1{color:#fff;margin-bottom:6px} .hero p{color:rgba(255,255,255,.88);max-width:46ch}
+.hero .btn.primary{background:#fff;color:#2b2f8f;border-color:#fff}
+.hero .btn{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff}
+.ringwrap{display:flex;align-items:center;gap:14px;z-index:1}
+.ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(#ffd166 calc(var(--p)*1%),rgba(255,255,255,.22) 0);display:grid;place-items:center;flex:none}
+.ring b{width:76px;height:76px;border-radius:50%;background:#3a3ab0;display:grid;place-items:center;font:700 1.35rem var(--serif)}
+@media(min-width:720px){.hero{grid-template-columns:1.4fr 1fr}}
+
+/* barras */
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;width:var(--w,0%);background:var(--cc,var(--primary));border-radius:999px;transition:width .6s ease}
+
+/* capítulos */
+.cap{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;border-left:6px solid var(--cc);position:relative}
+.cap:hover{transform:translateY(-2px)} .cap{transition:transform .15s}
+.cap .num{font:800 1.9rem var(--serif);color:var(--cc);line-height:1}
+.cap h3{margin:0;font-size:1rem}
+
+/* acordeão */
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:center;min-height:52px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"＋";margin-left:auto;color:var(--muted);font-size:1.2rem}
+details.acc[open]>summary::after{content:"－"}
+details.acc .body{padding:2px 18px 16px}
+details.acc ul{margin:0;padding-left:1.1em} details.acc li{margin:.55em 0}
+.check{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;flex:none;color:transparent}
+.check.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.tip{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tip b.t{color:var(--warn)}
+
+/* flashcard */
+.fc-wrap{perspective:1200px;max-width:560px;margin:14px auto}
+.fc{position:relative;min-height:300px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer;border:0;background:none;width:100%;padding:0;text-align:center}
+.fc.flip{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--cc);box-shadow:var(--shadow);font-size:1.15rem;overflow:auto}
+.fc .back{transform:rotateY(180deg);background:var(--surface2)}
+.fc .face .hint{font-size:.78rem;color:var(--muted);position:absolute;bottom:12px}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}.bar>i{transition:none}}
+
+/* quiz */
+.qbase{background:var(--surface2);border-left:5px solid var(--cc,var(--primary));border-radius:10px;padding:14px 16px;font-family:var(--serif);font-size:1.02rem;margin:12px 0}
+.qbase cite{display:block;font:500 .8rem var(--sans);color:var(--muted);margin-top:8px;font-style:normal}
+.alts{display:grid;gap:10px;margin:14px 0}
+.alt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border:2px solid var(--line);background:var(--surface);border-radius:14px;min-height:52px}
+.alt:hover:not([disabled]){border-color:var(--primary)}
+.alt .l{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--surface2);border:1px solid var(--line)}
+.alt.sel{border-color:var(--primary);background:var(--primary-soft)}
+.alt.right{border-color:var(--ok);background:var(--ok-soft)} .alt.right .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.alt.wrong{border-color:var(--bad);background:var(--bad-soft)} .alt.wrong .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{border-radius:14px;padding:14px 16px;margin:12px 0}
+.fb.ok{background:var(--ok-soft);border:1px solid var(--ok)} .fb.no{background:var(--bad-soft);border:1px solid var(--bad)}
+.prog{display:flex;gap:10px;align-items:center;margin-bottom:6px}.prog .bar{flex:1}
+
+textarea{width:100%;min-height:150px;font:inherit;line-height:1.55;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);resize:vertical}
+textarea:focus{border-color:var(--primary);outline:none}
+input[type=search]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
+.crit{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--surface)}
+.crit input{width:22px;height:22px;margin-top:3px;accent-color:var(--primary);flex:none}
+.crit.hit{border-color:var(--ok);background:var(--ok-soft)}
+.score{font:800 2rem var(--serif)}
+
+/* jogos */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pbtn{width:100%;text-align:left;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);min-height:60px;font-size:.92rem}
+.pbtn.sel{border-color:var(--primary);background:var(--primary-soft)}
+.pbtn.done{border-color:var(--ok);background:var(--ok-soft);opacity:.75;cursor:default}
+.pbtn.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tl{display:flex;gap:8px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);margin:8px 0}
+.tl.ok{border-color:var(--ok);background:var(--ok-soft)} .tl.no{border-color:var(--bad);background:var(--bad-soft)}
+.tl .t{flex:1}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.vf .btn{min-height:60px;font-size:1.1rem}
+
+/* tabela autores */
+.autor{display:grid;gap:4px;border-left:5px solid var(--cc)}
+.autor h3{margin:0;font-size:1rem}
+
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.badge{text-align:center;padding:14px 10px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);background:var(--surface)}
+.badge.on{border:1px solid var(--warn);background:var(--warn-soft);color:var(--ink)}
+.badge .e{font-size:1.8rem;display:block;filter:grayscale(1);opacity:.5}.badge.on .e{filter:none;opacity:1}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:760px){.toast{bottom:30px}}
+table{border-collapse:collapse;width:100%} td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-size:.92rem}
+.crumbs{font-size:.88rem;margin-bottom:12px}.crumbs a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/home"><span class="logo" aria-hidden="true">S</span><span>Recuperação de Sociologia<small>2º ano · Ensino Médio</small></span></a>
+  <span class="pill" id="stPill" title="Dias seguidos de estudo"></span>
+  <span class="pill" id="xpPill" title="Pontos de experiência"></span>
+  <button class="iconbtn" id="theme" aria-label="Alternar tema claro/escuro">◐</button>
+</div></header>
+<nav class="nav" aria-label="Navegação principal"><ul id="nav"></ul></nav>
+<main><div class="wrap" id="view" aria-live="off"></div></main>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:20px">Esta plataforma precisa de JavaScript ativado.</p></noscript>
+<script>/* ===== BANCO DE CONTEÚDO — Recuperação de Sociologia · 2º ano EM ===== */
+const CAPS = [
+ {id:'c02', n:'02', nome:'Introdução à Antropologia', curto:'Antropologia', peso:14, obj:2, disc:1,
+  resumo:[
+   {t:'O que a Antropologia estuda', i:[
+    'Estuda a <b>origem e o desenvolvimento da variabilidade humana</b> e dos modos de comportamento social através do tempo e do espaço.',
+    'Para compreender uma cultura é preciso <b>reconstruir a história do povo</b> e afirmar que todos os indivíduos e grupos são sujeitos culturais.',
+    'Culturas diferentes produzem realidades diferentes. <b>Não existe diferença na mente ou na intelectualidade</b> entre os seres humanos, seja qual for a sociedade.']},
+   {t:'Evolucionismo (final do séc. XIX → 1ª Guerra)', i:[
+    'Derivou da ideia de evolução de <b>Darwin</b> (Biologia) e de <b>Herbert Spencer</b> (Filosofia). Autores: <b>Morgan, Tylor e Frazer</b>.',
+    '<b>Dois postulados básicos:</b> (1) <b>unidade psíquica</b> – toda a espécie humana teria o mesmo modo de pensar; (2) <b>estágios</b> – todas as sociedades passariam por uma sucessão <b>obrigatória e linear</b>, do mais simples ao mais complexo.',
+    'As sociedades ocidentais seriam o ápice; as "selvagens"/tradicionais seriam <b>"museus vivos"</b> de etapas anteriores. A Antropologia usaria o <b>método comparativo</b> para preencher os "espaços vazios".']},
+   {t:'Difusionismo (início do séc. XX)', i:[
+    'Criticou a <b>unidade psíquica</b> com a ideia de <b>transmissão cultural</b>: conflitos, comércio, exploração e viagens espalham conhecimento, técnicas e cultura.',
+    'Exemplo: o carro de guerra surge em um lugar e é difundido a povos vizinhos, e destes a outras regiões.',
+    '<b>Perry, Rivers e Elliot Smith</b> foram além: toda a civilização teria nascido no <b>Egito Antigo</b>.',
+    '<b>Crítica:</b> usava os mesmos <b>métodos especulativos</b> do evolucionismo.']},
+   {t:'Franz Boas (1858-1942) e a Antropologia moderna', i:[
+    'Alemão, considerado fundador da Antropologia moderna. Viveu entre os esquimós da Ilha Baffin (1883-84), pesquisou os Kwakiutl e lecionou na Universidade de Columbia. <b>Foi orientador de Gilberto Freyre.</b>',
+    '<b>Criticou o método comparativo</b>: fenômenos semelhantes não têm necessariamente as mesmas causas. É preciso analisar <b>caso a caso</b>, em <b>territórios bem delimitados</b>, antes de generalizar.',
+    'Usou o conceito de <b>cultura no plural</b>: a Antropologia deixa de preencher uma escala evolutiva única e passa a compreender cada cultura <b>em suas especificidades</b>.']},
+   {t:'Radcliffe-Brown (1881-1955): as instituições', i:[
+    'Obras: <i>Os ilhéus andamaneses</i> (campo entre 1906-08) e <i>Estrutura e função na sociedade primitiva</i> (1952).',
+    'Dados de <b>"primeira mão"</b>, colhidos no campo. A sociedade é um <b>sistema ou totalidade</b> de instituições, costumes e crenças.',
+    '<b>Função social</b> das cerimônias, crenças e costumes = <b>manutenção e transmissão geracional da força moral</b> que a sociedade impõe aos indivíduos, para preservar sua existência (base do funcionalismo).']},
+   {t:'Malinowski (1884-1942) e a observação participante', i:[
+    'Polonês; ficou retido nas <b>Ilhas Trobriand</b> (Nova Guiné) pela 1ª Guerra. Obras: <i>Argonautas do Pacífico Ocidental</i> (1922), <i>A vida sexual dos selvagens</i> (1926), <i>Jardins de coral</i> (1935).',
+    '<b>Observação participante:</b> conviver por longo período com a sociedade estudada, aprender língua e rituais, viver situações do cotidiano, para captar a <b>totalidade da visão de mundo</b>.',
+    '<b>Principal obstáculo do antropólogo: ele mesmo</b> (seus preconceitos). Os diários de campo publicados em 1967 revelaram passagens preconceituosas do próprio Malinowski.']},
+   {t:'Estruturalismo: Saussure e Lévi-Strauss', i:[
+    '<b>Saussure</b> (<i>Curso de Linguística Geral</i>, 1916): a língua é um <b>fato social</b>, feito de <b>relações de diferença e oposição</b> entre signos e fonemas.',
+    '<b>Lévi-Strauss</b> (1908-2009): a ciência social estuda a <b>ordem inconsciente</b>, não a realidade manifesta. Analisa a <b>relação entre os termos</b>, mostra que formam <b>sistema</b> e busca generalizações. Faz analogia entre <b>fonemas e termos de parentesco</b>.',
+    '<i>As estruturas elementares do parentesco</i> (1955): o <b>tabu do incesto</b> é uma regra <b>universal</b>, presente em todas as culturas. Ao proibi-lo, as famílias são impelidas a criar <b>alianças e laços sociais</b> entre si.']}
+  ],
+  dica:'Associe sempre <b>autor → ideia-chave → palavra-chave</b>: Morgan/Tylor/Frazer = estágios e unidade psíquica; Boas = cultura no plural; Radcliffe-Brown = função/força moral; Malinowski = observação participante; Lévi-Strauss = tabu do incesto e estrutura inconsciente.'},
+
+ {id:'c04', n:'04', nome:'Sociologia e Antropologia brasileiras: para entender o Brasil', curto:'Intérpretes do Brasil', peso:20, obj:2, disc:2,
+  resumo:[
+   {t:'Sociologia e Antropologia no Brasil', i:[
+    'A Sociologia estuda o <b>funcionamento e as transformações dos grupos humanos</b>: normas, crenças, hierarquias, papéis, ritos, conflitos. Exige o <b>exercício de estranhamento</b>: interrogar o que parece natural.',
+    'A ação individual não pode ser pensada fora da sociedade, nem a sociedade fora da ação individual. O conhecimento sociológico precisa de <b>vigilância constante</b>, para não virar ideologia.',
+    '<b>Estatuto do Índio (1973):</b> o Estado se atribuiu a função de "educar e civilizar" os indígenas, sem refletir uma demanda deles; trouxe poucos benefícios reais (tutela).',
+    'Anos 1930: criação da primeira universidade; vieram professores franceses (Lévi-Strauss, Roger Bastide) e o Brasil virou objeto de análise sistemática.']},
+   {t:'Os intérpretes do Brasil e suas obras', i:[
+    '<b>Gilberto Freyre</b> – <i>Casa-grande & senzala</i> (1933)',
+    '<b>Sérgio Buarque de Holanda</b> – <i>Raízes do Brasil</i> (1936)',
+    '<b>Caio Prado Júnior</b> – <i>Formação do Brasil contemporâneo</i> (1942)',
+    '<b>Florestan Fernandes</b> – <i>A integração do negro na sociedade de classes</i> (1964)',
+    '<b>Darcy Ribeiro</b> – <i>O povo brasileiro</i> (1995)']},
+   {t:'Marilena Chauí: o mito fundador do Brasil', i:[
+    '<b>Mito</b> (sentido antropológico): solução <b>imaginária</b> para tensões e contradições que não encontram solução na realidade. (Sentido psicanalítico: impulso à repetição.)',
+    '<b>Mito fundador:</b> impõe vínculo com o passado como origem; <b>não cessa de se exprimir em novas linguagens e valores</b> – quanto mais parece outra coisa, mais é repetição de si mesmo.',
+    'Matriz <b>teológico-política</b>, com quatro constituintes: a <b>"visão do paraíso"</b> (expressão de Sérgio Buarque), a história providencialista, o milenarismo de Joaquim de Fiore e o governante como "rei pela graça de Deus".']},
+   {t:'Gilberto Freyre e o mito da democracia racial', i:[
+    'Influenciado pela antropologia norte-americana (foi aluno de Boas). Estudou as <b>trocas entre casa-grande e senzala</b>.',
+    '<b>Contribuição:</b> rompeu com a <b>eugenia racial</b>, para a qual a miscigenação "degenerava" o povo e devia ser combatida com o <b>embranquecimento</b>.',
+    'Defendeu que o Brasil é menos segregado que os EUA, por causa da colonização <b>patriarcal, com limites frágeis entre público e privado</b>: sociedade "harmoniosa e pacífica", uma <b>democracia racial</b>.',
+    '<b>Crítica:</b> é o <b>mito</b> da democracia racial; subestima a <b>violência e a exclusão</b> sofridas pelas pessoas escravizadas e deixa o preconceito apenas velado.']},
+   {t:'Sérgio Buarque de Holanda e o homem cordial', i:[
+    'Introduziu a perspectiva <b>weberiana</b> na Sociologia brasileira. Destacou a formação <b>autoritária, oligárquica e elitista</b> do país. Em <i>Visões do Paraíso</i> (1959), comparou a colonização portuguesa e a espanhola.',
+    '<b>Cordial</b> vem de <i>cor, cordis</i> (coração): sentido <b>etimológico, ligado à emoção</b> – e <b>não à bondade ou polidez</b>.',
+    '<b>Não é elogio, é crítica:</b> o afeto e o pessoal se opõem à <b>racionalidade das regras gerais e impessoais</b> que garantem igualdade formal.',
+    '<b>Consequências:</b> personalismo, concessão de privilégios a poucos, <b>patrimonialismo</b> (confusão entre público e privado), complacência com a quebra de regras e possibilidade de manipulação pela ausência de regras gerais.']},
+   {t:'Florestan Fernandes: classes e integração do negro', i:[
+    'Sociólogo de orientação <b>marxista</b> (materialismo histórico). Estudou a <b>estrutura de classes</b> e as bases do <b>capitalismo dependente</b> no Brasil.',
+    '<i>A integração do negro na sociedade de classes</i> (1964): mostrou as <b>difíceis condições de integração</b> das pessoas negras e os <b>espaços legais restritos para exercerem a cidadania</b>.',
+    'Outras obras: <i>Capitalismo dependente e classes sociais na América Latina</i> (1973) e <i>A revolução burguesa no Brasil</i> (1975).',
+    'Para ele, a questão negra tem <b>fundo social</b> (exclusão na passagem da sociedade escravista à capitalista), e não um fundo "racial" biológico.']},
+   {t:'Darcy Ribeiro e Caio Prado Júnior', i:[
+    '<b>Darcy Ribeiro:</b> três matrizes – <b>tupi, lusa e africana</b>. Povo <b>novo</b> (etnia nacional mestiça, cultura sincrética) e <b>velho</b> (um "proletariado externo", feito para gerar lucros ao mercado mundial).',
+    'Elementos marcantes: a <b>violência</b> (escravização de africanos e indígenas) e a <b>"ninguendade"</b> – descaracterização das matrizes: <b>desindianização, desafricanização e deseuropeização</b>.',
+    '<b>Caio Prado Júnior:</b> descreve a ocupação e a colonização; analisa as relações de produção no campo (questão agrária) e o <b>"sentido da colonização"</b>: o Brasil como <b>fornecedor de produtos primários para o mercado externo</b>, mesmo após a independência.']}
+  ],
+  dica:'Cada intérprete tem uma <b>palavra-marca</b>: Freyre = democracia racial (mito); Buarque = homem cordial; Florestan = classes/negro/capitalismo dependente; Darcy = povo novo, ninguendade; Caio Prado = sentido da colonização; Chauí = mito fundador.'},
+
+ {id:'c05', n:'05', nome:'Sociologia da África e da América Latina: novas perspectivas', curto:'Decolonialidade', peso:14, obj:2, disc:1,
+  resumo:[
+   {t:'Os quatro conceitos-chave', i:[
+    '<b>Colonialismo:</b> processo histórico de dominação (política, econômica, cultural) de territórios e povos pelas nações europeias – América (séc. XV-XIX); África e Ásia (séc. XIX-XX).',
+    '<b>Modernidade:</b> ideologia <b>branca e eurocêntrica</b> que legitima o colonialismo; vê o europeu como padrão e os demais como "atrasados", em nome de uma <b>"missão civilizatória"</b>.',
+    '<b>Colonialidade:</b> <b>permanência</b> de estruturas econômicas, políticas, sociais e culturais coloniais, baseadas no ideal europeu e branco, <b>mesmo após as independências</b>. Ex.: racismo estrutural; divisão entre países exportadores de produtos primários e produtores industriais.',
+    '<b>Decolonialidade:</b> crítica ao eurocentrismo e <b>resistência</b> a essas estruturas; valoriza saberes, práticas e modos de existência dos povos colonizados.']},
+   {t:'Neocolonialismo e racismo estrutural', i:[
+    '<b>Neocolonialismo:</b> colonização da África e da Ásia a partir do séc. XIX, em outro momento do capitalismo.',
+    'Uma das estruturas mais fortes da colonialidade é o <b>racismo estrutural</b>, que desvaloriza identidades e culturas de indígenas, africanos e descendentes.',
+    'A colonialidade não é "via de mão única": houve <b>resistências</b> – daí o conceito de decolonialidade. Os autores decoloniais analisam também <b>gênero, raça, orientação sexual e classe</b>.',
+    'Torres-García (<i>América invertida</i>, 1943) questiona <b>quem define o norte e o sul</b> – olhar a América a partir de si mesma.']},
+   {t:'Frantz Fanon (1925-61)', i:[
+    'Nascido na Martinica, psiquiatra, membro da Frente de Libertação Nacional da Argélia. Obras: <i>Pele negra, máscaras brancas</i> (1952) e <i>Os condenados da terra</i> (1961).',
+    'O pensamento colonial organizou o mundo <b>territorial e racialmente</b>: o branco ocupa o lugar da universalidade; ao negro cabe a <b>alienação colonial</b> (ser visto como objeto, não como sujeito).',
+    '<b>"Máscaras brancas":</b> mecanismos pelos quais a aceitação social do negro exige adotar a linguagem e os comportamentos do colonizador.',
+    '<b>Humanismo radical:</b> devolver a humanidade negada às pessoas negras, romper com a falsa universalidade europeia e <b>reposicionar a noção de humanidade</b>.']},
+   {t:'Achille Mbembe (1957-): necropolítica', i:[
+    'Filósofo camaronês. <b>Necropolítica:</b> políticas de Estados que <b>promovem a morte de pessoas oprimidas</b>, sobretudo negras e indígenas; o Estado decide quem vive e quem morre.',
+    'Diferença para Foucault: <b>biopoder/biopolítica</b> = gestão e <b>promoção da vida</b> (saneamento, saúde, alimentação); <b>necropolítica</b> = gestão da <b>morte</b>, com critério racial.',
+    'Também estuda as conexões entre <b>racismo e capitalismo</b>: pessoas transformadas em mercadoria.']},
+   {t:'Lélia Gonzalez (1935-94)', i:[
+    'Historiadora, filósofa, antropóloga e psicanalista mineira; fundadora do <b>Movimento Negro Unificado (MNU, 1978)</b>, do IPCN-RJ e do Olodum. Não usou o termo "colonialidade", mas é referência decolonial.',
+    'Mulher negra sofre <b>tripla opressão: raça, gênero e classe</b> – precursora do <b>pensamento interseccional</b> no Brasil.',
+    '<b>Pretuguês:</b> o português do Brasil carrega sotaques e fonemas das línguas africanas. As principais responsáveis foram as <b>mulheres negras ("mães pretas")</b>, que cuidavam das crianças e ensinavam as primeiras palavras. É expressão de <b>resistência cultural</b>.',
+    'Obras: <i>Lugar de negro</i> (1982), <i>Racismo e sexismo na cultura brasileira</i> (1984), <i>O terror nosso de cada dia</i> (1987).']},
+   {t:'Aníbal Quijano (1930-2018)', i:[
+    'Sociólogo peruano; precursor do conceito de <b>colonialidade</b>, desenvolvido a partir dos anos 1990.',
+    '<b>Colonialidade do poder:</b> a colonização é um <b>processo contínuo</b>, que ultrapassa as independências e perpetua a dominação das metrópoles europeias sobre as ex-colônias.',
+    'Base: uma <b>ideologia racial eurocêntrica</b> (brancos como "raça superior"). Ela também opera <b>dentro</b> dos países latino-americanos: as esferas de poder são ocupadas majoritariamente por <b>homens brancos descendentes de europeus</b>.',
+    'Obras: <i>Colonialidade do poder, eurocentrismo e América Latina</i> (2002).']}
+  ],
+  dica:'Memorize a <b>escada de conceitos</b>: colonialismo (fato histórico) → modernidade (ideologia que o justifica) → colonialidade (herança que permanece) → decolonialidade (resistência). E um conceito para cada autor: Fanon = máscaras brancas/humanismo radical; Mbembe = necropolítica; Lélia = pretuguês/interseccionalidade; Quijano = colonialidade do poder.'},
+
+ {id:'c08', n:'08', nome:'Democracia e autoritarismo no Estado brasileiro', curto:'Democracia × autoritarismo', peso:20, obj:2, disc:2,
+  resumo:[
+   {t:'Colonização, escravidão e racismo científico', i:[
+    'Antes de 1500 viviam aqui diversos povos (cerca de 5 milhões de indígenas). Dizer "descoberta" apaga essa presença. O correto é <b>indígena</b>, não "índio".',
+    'Os portugueses tinham visão <b>utilitarista</b>: explorar, enriquecer e voltar. Com a expansão açucareira, trouxeram <b>africanos escravizados</b> (cerca de 12 milhões em 300-350 anos; 86 de cada 100 entradas no Brasil entre 1550-1850, segundo Alencastro).',
+    '<b>Aristóteles</b> (<i>Política</i>): "escravo por natureza". Silogismo: os bárbaros são naturalmente escravos; indígenas e negros são bárbaros; logo, são naturalmente escravos. <b>Sepúlveda</b>: direito de impor governo despótico aos "bárbaros", como plano divino.',
+    '<b>Positivismo</b> (Comte) e <b>darwinismo social</b>: raças "civilizadas" × "selvagens"; justificaram a intervenção europeia e o extermínio.',
+    '<b>Gobineau</b> (brasileiros seriam raça extinta por serem mestiços), <b>Nina Rodrigues</b> (eugenista, negros em "outra fase" de desenvolvimento) e <b>Silvio Romero</b> (a raça branca prevaleceria na mestiçagem – <b>branqueamento</b>).',
+    'Florestan Fernandes mostrou que a questão negra e indígena tem <b>fundo social</b> (exclusão na transição escravismo → capitalismo), não racial.']},
+   {t:'República Velha (1889-1930)', i:[
+    'Proclamada em 15/11/1889 por Deodoro, com apoio de grandes fazendeiros. Marca: <b>povo fora das decisões</b> e influência das oligarquias. Lema <b>"Ordem e Progresso"</b>: influência do <b>Positivismo de Comte</b>.',
+    '<b>Voto:</b> só ~<b>3%</b> da população votava; proibido a <b>mulheres e analfabetos</b>.',
+    '<b>Política do café com leite:</b> acordo entre <b>São Paulo e Minas Gerais</b>.',
+    '<b>Coronelismo:</b> poder dos latifundiários ("coronéis") sobre os votos de quem vivia sob seu domínio. Com <b>voto aberto</b>, fraudavam eleições. É herança da relação <b>senhor × escravizado</b>.',
+    '<b>Revoltas reprimidas com violência:</b> Canudos (25 mil mortos), Federalista (12 mil), Chibata (1910), Contestado (1912-16, primeiro uso de aviões militares contra civis).',
+    'Artur Bernardes e Washington Luís governaram sob <b>estado de sítio</b>; Coluna Prestes (1925-27). Washington Luís foi deposto em <b>24/10/1930</b>.']},
+   {t:'Era Vargas (1930-1945)', i:[
+    '<b>Golpe de 1930</b> (após a crise de 1929 e a queda do café): dividiu o poder entre oligarquias, <b>sem mudar a estrutura social</b>. Industrialização; sindicatos <b>atrelados ao Estado</b>.',
+    '"<b>Pai dos pobres</b>" (direitos aos trabalhadores) e também "<b>mãe dos ricos</b>" (não rompeu com a oligarquia).',
+    '<b>1932:</b> Revolução Constitucionalista (SP). <b>1934:</b> nova Constituição; Vargas eleito indiretamente. <b>1932:</b> fundação da Ação Integralista (AIB, extrema-direita). <b>1935:</b> Aliança Nacional Libertadora (ANL), Lei de Segurança Nacional, fechamento da ANL e <b>Intentona Comunista</b>.',
+    '<b>Estado Novo (10/11/1937 a 29/10/1945):</b> golpe com pretexto anticomunista; <b>fechou o Congresso, extinguiu partidos, censurou a imprensa</b>, nova Constituição.',
+    '<b>Populismo:</b> discursos emocionais, propaganda em massa, gestos e direitos aos trabalhadores, sem reforma agrária nem redução da desigualdade.',
+    '<b>DIP</b> (Departamento de Imprensa e Propaganda): controlava a cultura e a imprensa, censurava críticas e fabricava a imagem de desenvolvimentista e "pai dos pobres". <b>Repressão:</b> livros queimados, prisões, torturas, perseguição política, depredação de sindicatos, civismo nas escolas, medo do comunismo.',
+    'Jessé Souza: <b>"O exercício do poder social real tem de ser legitimado. Ninguém obedece sem razão."</b>']},
+   {t:'Quarta República (1946-1964)', i:[
+    'Democracia <b>limitada</b>: analfabetos não votavam. Líderes populistas: <b>Vargas, JK</b> ("50 anos em 5") e <b>Jânio Quadros</b> (renunciou em 1961 citando "forças terríveis").',
+    'Tensões da <b>Guerra Fria</b> e da <b>Revolução Cubana</b> (1959). Jango (João Goulart): parlamentarismo até o plebiscito de 1963 e <b>reformas de base</b> (agrária, urbana, universitária, tributária...), vistas como "ameaça comunista".']},
+   {t:'Golpe de 1964 e a ditadura (1964-1985)', i:[
+    '31/03/1964: tropas de Mourão Filho saem de Minas; a Marinha dos EUA inicia a <b>operação Brother Sam</b>. Para <b>Dreifuss</b>, foi <b>golpe cívico-militar</b>: apoio de parlamentares, latifundiários, empresários, imprensa e setores da Igreja.',
+    '<b>AI-1 (09/04/1964):</b> cassar mandatos, suspender direitos políticos, eleição indireta; <b>Castelo Branco</b> primeiro presidente.',
+    '<b>Theda Skocpol:</b> <b>revolução</b> = derruba autoridades e muda sistema político, relações sociais e economia; <b>golpe</b> = fica restrito à esfera política, atende interesses de grupos específicos. O AI-1 chama 1964 de "revolução", mas pelo critério seria <b>golpe</b>.',
+    '<b>AI-5 (13/12/1968):</b> "mais violento golpe contra a democracia": cassar políticos, proibir manifestações, suspender habeas corpus, decretar recesso do Congresso. <b>Anos de Chumbo (1969-73):</b> confronto com guerrilhas urbanas e rurais.',
+    'Repressão: prisões, torturas, assassinatos, censura; slogan "Brasil, ame-o ou deixe-o". Eleições diretas só em <b>1989</b>.']},
+   {t:'Filosofia e Sociologia na ditadura', i:[
+    'Optativas a partir de 1964; <b>retiradas do currículo em 1971</b> por serem vistas como ameaça (a Sociologia confundida com comunismo/Marx).',
+    'No lugar: <b>Educação Moral e Cívica (EMC), OSPB e EPB</b> – disciplinadoras, a favor do governo.',
+    '<b>Ensino tecnicista</b> (1969-1980) e acordo <b>MEC-USAID</b>: formar trabalhadores executores, não pensantes.',
+    'Resistência: universidades, entidades e professores (como <b>Marilena Chauí</b>) defenderam o retorno. A Filosofia/Sociologia só voltaram à educação básica em <b>2008</b>.',
+    'Leitura complementar do capítulo: o jornal O Globo reconheceu, em editorial, que ter apoiado o golpe de 1964 "foi um erro".']}
+  ],
+  dica:'Monte uma <b>linha do tempo mental</b>: 1889 República → 1930 Vargas → 1937 Estado Novo → 1945 queda → 1946-64 Quarta República → 1964 golpe → 1968 AI-5 → 1985 fim. E ligue cada período a uma palavra: coronelismo, populismo/DIP, anticomunismo, repressão/censura.'},
+
+ {id:'c09', n:'09', nome:'Desigualdade e exclusão social no Brasil contemporâneo', curto:'Desigualdade social', peso:16, obj:1, disc:2,
+  resumo:[
+   {t:'Indicadores e marcadores sociais', i:[
+    '<b>Indicador social:</b> medida, em geral <b>quantitativa</b>, de um aspecto da realidade social (renda, expectativa de vida, mortalidade infantil, saneamento, escolaridade, moradia).',
+    '<b>Marcador social (da diferença):</b> elemento que <b>diferencia pessoas e grupos</b>. Naturais: idade, sexo, peso. Construções sociais: <b>gênero, classe, raça/etnia, língua, religião</b>.',
+    '<b>Cruzar</b> indicadores com marcadores (ex.: escolaridade de brancos × negros) revela as desigualdades que a média esconde.',
+    '<b>Censo:</b> recenseamento demográfico, em geral a cada 10 anos. O 1º foi em <b>1872</b> (Império) e perguntava se a pessoa era escravizada ou livre; o <b>IBGE</b> foi criado em 1934. O Censo 2022 (13º) atrasou 2 anos.',
+    '<b>Pirâmide etária:</b> mostra quantidade, sexo e idade; serve para planejar previdência, empregos e educação.']},
+   {t:'Cor ou raça', i:[
+    'Raça não se sustenta biologicamente: é <b>construção social e histórica</b>, mas gera desigualdades reais.',
+    'IBGE: <b>autodeclaração</b> em cinco categorias – branco, preto, pardo, amarelo e indígena. <b>População negra = pretos (9,4%) + pardos (46,8%) = 56,2%</b> (2019).',
+    'Pesquisas de <b>Florestan Fernandes e Roger Bastide</b> (anos 1950, Unesco) cruzaram indicadores com raça e <b>desmontaram a "democracia racial"</b>.',
+    'Exemplo: rendimento médio de brancos R$ 2.796 × pretos/pardos R$ 1.608; 43,1% dos negros viviam com 1 salário mínimo (vs. 34,4% da população).']},
+   {t:'IDH, PIB, PIB per capita e Gini', i:[
+    '<b>IDH:</b> combina <b>renda per capita, expectativa de vida e anos de escolaridade</b> (renda, saúde, educação); varia de 0 a 1. Criado por Mahbub ul Haq e Amartya Sen (1990) como <b>contraponto ao PIB</b>.',
+    '<b>PIB:</b> soma dos <b>bens e serviços finais</b> produzidos num período; mede só a <b>dimensão econômica</b>. Não entram: bens usados, trabalho não remunerado, bens intermediários, economia ilegal.',
+    '<b>PIB per capita:</b> PIB ÷ população; é uma <b>média</b> que <b>mascara desigualdades</b>. O Brasil é a ~13ª economia (2021), mas só 63º em PIB per capita.',
+    '<b>Índice de Gini</b> (Conrado Gini): mede a <b>desigualdade de renda</b>, de <b>0</b> (todos têm a mesma renda) a <b>1</b> (uma só pessoa detém toda a renda). Brasil: 0,544 (2020), entre os mais desiguais; 2º país em concentração de renda no 1% mais rico (atrás do Catar).']},
+   {t:'Trabalho, renda e inflação', i:[
+    '<b>PEA:</b> parte da população ocupada ou em busca de ocupação. Não entram crianças, aposentados e <b>desalentados</b> (desistiram de procurar emprego).',
+    '<b>Salário mínimo</b> (CF, art. 7º, IV): único e nacional, deve suprir necessidades vitais (moradia, alimentação, educação, saúde, lazer...) e ter reajustes que preservem o poder aquisitivo. O <b>DIEESE</b> calcula o "necessário": quase 3× o nominal (jun/2022: R$ 6.527,67). <b>Piso salarial</b>: varia por categoria e estado, definido por negociação sindical.',
+    '<b>Inflação:</b> aumento generalizado de preços; reduz o poder de compra se os salários não acompanham. Medida pelo <b>IPCA</b> (IBGE). O <b>Plano Real</b> (1994) a controlou. Pesa mais sobre os mais pobres.',
+    'Depois da <b>Reforma Trabalhista de 2017</b>, o emprego voltou a crescer, mas com mais precariedade e renda menor.']},
+   {t:'Classes sociais (Marx e Engels)', i:[
+    '<b>Burgueses</b> = donos dos <b>meios de produção</b> (máquinas, imóveis, ferramentas...). <b>Proletários</b> = só têm a <b>força de trabalho</b> (vem de "prole").',
+    'O <b>motor da história é a luta de classes</b>. <b>Consciência de classe</b> = identificar-se como parte de uma classe. <b>Mais-valia</b> = trabalho do proletário apropriado pelo burguês.',
+    'IBGE: classes A (acima de 20 salários mínimos), B (10-20), C (4-10), D (2-4) e E (até 2).']},
+   {t:'Desigualdades de gênero, raça e território', i:[
+    '<b>Gênero:</b> 88% das mulheres são responsáveis pelo trabalho doméstico → <b>dupla jornada</b>. Homens ganham em média R$ 590 a mais, embora elas tenham mais escolaridade (29,75% × 21,5% no ensino superior). Participação feminina no trabalho caiu de 53,3% para 45,8% (2019-2020).',
+    '<b>Racismo ambiental</b> (<b>Benjamin Chavis Jr.</b>, 1981): discriminação racial ao direcionar comunidades étnicas a locais de resíduos tóxicos e excluí-las das decisões ambientais. No campo: quilombolas e indígenas × mineradoras e agronegócio. Na cidade: falta de saneamento e de áreas verdes nos bairros mais pobres e menos brancos. É manifestação do <b>racismo estrutural</b>.',
+    '<b>Povos indígenas:</b> ~305 povos, quase 900 mil pessoas (Censo 2010), ~12% do território. A <b>Constituição de 1988</b> reconheceu o país como <b>multicultural e pluriétnico</b> e garantiu direitos indígenas. O <b>Marco Temporal</b> ameaça esses direitos; resistência: Acampamento Terra Livre (2021).']}
+  ],
+  dica:'Duas dicas de ouro: (1) <b>indicador = medida; marcador = diferença entre grupos</b> – e o poder está em <b>cruzá-los</b>; (2) saiba o que cada índice mede: PIB (economia, média), Gini (concentração de renda, 0-1), IDH (renda+saúde+educação).'},
+
+ {id:'c12', n:'12', nome:'Relações de trabalho no Brasil contemporâneo', curto:'Relações de trabalho', peso:16, obj:1, disc:2,
+  resumo:[
+   {t:'O trabalho na história do Brasil', i:[
+    'Visão herdada de <b>gregos e romanos</b>: distinção moral entre o <b>trabalho intelectual/político</b> (positivo; exigia <b>ócio</b>; ligado à cidadania) e o <b>trabalho manual/braçal</b> (rebaixamento social).',
+    'Importada para o Brasil na colonização: os colonizadores queriam <b>dirigir a mão de obra, não ser mão de obra</b>. Usaram o trabalho escravizado de indígenas e depois de africanos, tratados como propriedade ("<b>bens semoventes</b>", como o gado).',
+    '<b>Resquício:</b> a ideia de que, ao <b>comprar o tempo de trabalho, compra-se o trabalhador</b>. Explica conflitos sobre descanso remunerado, horas extras, direito à desconexão e danos morais por relações abusivas.',
+    'Mentalidade que ainda classifica moralmente certas profissões como inferiores.']},
+   {t:'Direito do Trabalho e CLT', i:[
+    'Abolição em 1888; só nos <b>anos 1930</b>, com Vargas, o Direito do Trabalho começa: decreto com jornada máxima de <b>8h diárias e 48h semanais</b>.',
+    'A OIT foi criada em 1919; as primeiras constituições com direitos trabalhistas: <b>México (1917) e Alemanha (1919)</b>.',
+    'Vargas inspirou-se nelas e na <b>Carta del Lavoro</b> (Mussolini, 1927): direitos concedidos, mas com <b>dependência do Estado</b> e controle de sindicatos. Historiografia: <b>modernização autoritária</b>.',
+    'Em <b>1943</b>, os decretos foram reunidos na <b>CLT (Consolidação das Leis do Trabalho)</b>, vigente até hoje.',
+    'Salário mínimo: vigência em 1940.']},
+   {t:'Reforma Trabalhista (2017)', i:[
+    'Lei 13.467/2017 (governo Temer). Para uns retirou direitos; para outros atualizou a CLT.',
+    '<b>Não</b> tratou de terceirização nem de reforma previdenciária (nunca estiveram na CLT).',
+    '<b>Art. 611-A:</b> acordos e convenções coletivas podem prevalecer sobre a lei, inclusive reduzindo direitos (jornada, teletrabalho, troca de feriados). <b>Art. 611-B:</b> direitos que <b>não podem</b> ser reduzidos (registro na carteira, seguro-desemprego, <b>FGTS</b>, salário mínimo, <b>13º</b>, repouso semanal, hora extra +50%, <b>férias</b>, licença-maternidade).',
+    '<b>Princípio da Hipossuficiência:</b> o trabalhador é o lado mais fraco e precisa de maior proteção – a reforma é criticada por fortalecer o empregador.',
+    'Efeitos: fim da obrigatoriedade do imposto sindical, contrato <b>intermitente</b>, regulação do autônomo sem vínculo.']},
+   {t:'Relação de emprego: os 5 requisitos', i:[
+    'Nem todo trabalhador é empregado. Só é empregado quem reúne, <b>ao mesmo tempo</b>, os cinco requisitos:',
+    '<b>1. Pessoa física</b> (empresas contratadas = vínculo empresarial; <b>pejotização</b> = transformar empregado em PJ; se for fraude, a Justiça reconhece o vínculo).',
+    '<b>2. Onerosidade</b> – há pagamento de salário (sem salário = voluntariado).',
+    '<b>3. Subordinação</b> – cumpre ordens, tem chefe (sem chefe = autônomo). <b>É o mais polêmico.</b>',
+    '<b>4. Habitualidade</b> – trabalho não eventual, com constância (não precisa ser diário).',
+    '<b>5. Pessoalidade</b> – não pode se fazer substituir por outra pessoa.']},
+   {t:'Autônomo, precarizado e gig economy', i:[
+    '<b>Autônomo:</b> sem subordinação (médico, engenheiro, advogado, quem vende marmitas...). <b>Autônomo ≠ precarizado.</b>',
+    '<b>Precarização:</b> ocorre quando os requisitos do emprego <b>estão presentes</b> e o empregador ignora os direitos (não assina a carteira ou não cumpre a lei).',
+    '<b>Gig economy</b> (De Stefano, OIT 2016: <i>crowd economy</i>): trabalho por aplicativos e internet (Uber, 99, iFood, Rappi). Muitos processos pedem reconhecimento de vínculo.',
+    'Tendência da Justiça: 1ª instância dividida; TRTs majoritariamente <b>contra</b> o vínculo; <b>TST</b> claramente contra. Ministro <b>Ives Gandra Martins Filho</b>: não há subordinação (sem chefe nem horário fixo); a taxa de ~20% da Uber é incompatível com a lógica de empregados.',
+    '<b>Uberização:</b> termo para a <b>suposta precarização</b> do trabalho por plataformas (trabalhador assume custos e fica sem proteção). Antunes: "<b>privilégio da servidão</b>".']}
+  ],
+  dica:'Decore os <b>cinco requisitos</b> com a sigla <b>P-O-S-H-P</b>: <b>P</b>essoa física, <b>O</b>nerosidade, <b>S</b>ubordinação, <b>H</b>abitualidade, <b>P</b>essoalidade. A subordinação é o centro da polêmica dos aplicativos.'}
+];
+
+/* ===== FLASHCARDS [frente, verso] ===== */
+const CARDS = {
+c02:[
+ ['Os dois postulados básicos do evolucionismo','<b>Unidade psíquica</b> (mesmo modo de pensar em toda a espécie) e <b>estágios</b> (sucessão obrigatória, linear, do simples ao complexo).'],
+ ['Quem foram os autores evolucionistas?','<b>Morgan, Tylor e Frazer.</b>'],
+ ['O que significa "museus vivos"?','Para os evolucionistas, sociedades não ocidentais seriam amostras vivas de etapas anteriores da evolução humana.'],
+ ['Difusionismo: como explica semelhanças culturais?','Por <b>transmissão cultural</b> (conflitos, comércio, exploração, viagens), e não pela unidade psíquica.'],
+ ['Perry, Rivers e Elliot Smith defendiam o quê?','Que toda a civilização teria origem no <b>Egito Antigo</b>.'],
+ ['Principal crítica ao difusionismo','Usava os mesmos <b>métodos especulativos</b> do evolucionismo.'],
+ ['Franz Boas: crítica ao método comparativo','Fenômenos semelhantes não têm necessariamente as mesmas causas; analisar <b>caso a caso</b>, em territórios delimitados.'],
+ ['O que muda com "cultura no plural"?','A Antropologia passa a compreender cada cultura <b>em suas particularidades</b>, não mais como etapa de uma escala evolutiva única.'],
+ ['Qual a ligação entre Boas e Gilberto Freyre?','Boas foi <b>orientador</b> de Freyre.'],
+ ['Função social para Radcliffe-Brown','<b>Manutenção e transmissão geracional da força moral</b> que a sociedade impõe aos indivíduos, para preservar sua existência.'],
+ ['O que é observação participante?','Conviver longo tempo com a sociedade estudada, aprendendo língua e rituais, para captar a <b>totalidade da visão de mundo</b>. (Malinowski)'],
+ ['Qual o principal obstáculo do antropólogo, segundo Malinowski?','Ele mesmo: seus <b>preconceitos</b> (revelados em seus diários, publicados em 1967).'],
+ ['Onde Malinowski fez seu campo e qual sua obra de 1922?','Ilhas <b>Trobriand</b> (Nova Guiné); <i>Argonautas do Pacífico Ocidental</i>.'],
+ ['Saussure e a língua','A língua é um <b>fato social</b> baseado em relações de <b>diferença e oposição</b> entre signos e fonemas; base do estruturalismo.'],
+ ['O tabu do incesto para Lévi-Strauss','Regra <b>universal</b>, presente em todas as culturas; obriga as famílias a criar <b>alianças e laços sociais</b>.']
+],
+c04:[
+ ['Qual é o objeto de estudo da Sociologia?','A <b>sociedade</b> e sua estrutura organizativa: normas, crenças, hierarquias, papéis, ritos, conflitos.'],
+ ['O que é o "exercício de estranhamento"?','Capacidade de interrogar o que parece natural e perceber como a vida social é uma construção humana.'],
+ ['Estatuto do Índio (1973)','O Estado assumiu o papel de "educar e civilizar" indígenas (tutela), sem refletir demanda deles; poucos benefícios reais.'],
+ ['Freyre: principal contribuição','Romper com a <b>eugenia racial</b> (que via a miscigenação como "degeneração").'],
+ ['Por que "democracia racial" é um mito?','Porque <b>subestima a violência e a exclusão</b> sofridas por escravizados e mascara o preconceito, que fica velado.'],
+ ['Que colonização, para Freyre, gerou a "democracia racial"?','A colonização <b>patriarcal</b>, com <b>limites frágeis entre público e privado</b>.'],
+ ['Sentido de "cordial" em Sérgio Buarque','Do latim <i>cor</i> (coração): <b>emoção e afeto</b>, não bondade ou polidez.'],
+ ['Por que o "homem cordial" é uma crítica?','Porque o afeto e o pessoal se opõem às <b>regras gerais e impessoais</b> que garantem igualdade formal.'],
+ ['Consequências do homem cordial','Personalismo, privilégios a poucos, <b>patrimonialismo</b> (público × privado) e complacência com quebra de regras.'],
+ ['Qual a matriz teórica de Sérgio Buarque? E a de Florestan?','Buarque: <b>weberiana</b>. Florestan: <b>marxista</b> (materialismo histórico).'],
+ ['<i>A integração do negro na sociedade de classes</i> (1964)','Florestan mostra as <b>difíceis condições de integração</b> do negro e os espaços legais restritos para a cidadania.'],
+ ['As três matrizes de Darcy Ribeiro','<b>Tupi</b> (indígena), <b>lusa</b> (portuguesa) e <b>africana</b>.'],
+ ['Povo "novo" e "velho" em Darcy Ribeiro','<b>Novo:</b> etnia mestiça, cultura sincrética. <b>Velho:</b> "proletariado externo", existe para gerar lucros ao mercado mundial.'],
+ ['O que é "ninguendade"?','Descaracterização das matrizes: <b>desindianização, desafricanização e deseuropeização</b>.'],
+ ['"Sentido da colonização" (Caio Prado Jr.)','O Brasil como fornecedor de <b>produtos primários ao mercado externo</b>, mesmo após a independência.'],
+ ['O que é o mito fundador (Chauí)?','Solução imaginária para tensões; vínculo com o passado como origem, que se repete em <b>novas linguagens e valores</b>. Um dos eixos: a "visão do paraíso".']
+],
+c05:[
+ ['Colonialismo','Processo histórico de dominação política, econômica e cultural de povos pelas nações europeias (América séc. XV-XIX; África e Ásia séc. XIX-XX).'],
+ ['Neocolonialismo','Colonização da <b>África e da Ásia</b> a partir do séc. XIX.'],
+ ['Modernidade (ideologia)','Visão <b>eurocêntrica e branca</b> que trata o europeu como padrão e legitima o colonialismo com a "missão civilizatória".'],
+ ['Colonialidade','<b>Permanência</b> das estruturas coloniais (econômicas, políticas, sociais, culturais) <b>após as independências</b>. Quem formulou: Quijano.'],
+ ['Exemplo de colonialidade na economia','Divisão entre países <b>exportadores de produtos primários</b> e países <b>produtores industriais</b>.'],
+ ['Decolonialidade','<b>Crítica ao eurocentrismo</b> e resistência às estruturas coloniais; valoriza saberes e modos de existência dos colonizados.'],
+ ['Qual a estrutura mais poderosa da colonialidade?','O <b>racismo estrutural</b>.'],
+ ['Fanon: "máscaras brancas"','Mecanismos pelos quais a aceitação do negro exige adotar a linguagem e comportamentos do colonizador.'],
+ ['Fanon: humanismo radical','Devolver a <b>humanidade negada</b> às pessoas negras e romper com a falsa universalidade europeia.'],
+ ['Obras de Fanon','<i>Pele negra, máscaras brancas</i> (1952) e <i>Os condenados da terra</i> (1961).'],
+ ['Necropolítica (Mbembe)','Políticas de Estado que <b>promovem a morte</b> de pessoas oprimidas (negras e indígenas); o Estado decide quem vive e quem morre.'],
+ ['Biopolítica × necropolítica','Biopolítica (Foucault): gestão e <b>promoção da vida</b>. Necropolítica: gestão da <b>morte</b>, com critério racial.'],
+ ['Pretuguês (Lélia Gonzalez)','A língua portuguesa do Brasil tem fonemas e vocabulário de <b>línguas africanas</b>, trazidos sobretudo por <b>mulheres negras ("mães pretas")</b>.'],
+ ['Tripla opressão (Lélia Gonzalez)','<b>Raça, gênero e classe</b> – base do pensamento interseccional.'],
+ ['Colonialidade do poder (Quijano)','A colonização como processo <b>contínuo</b>, baseado numa ideologia racial eurocêntrica, que persiste após as independências.'],
+ ['América Invertida (Torres-García)','Inverter o mapa para perguntar <b>quem define o norte e o sul</b>: olhar a América a partir de si mesma.']
+],
+c08:[
+ ['Como Aristóteles justificava a escravidão?','"Escravo por natureza": bárbaros seriam naturalmente escravos; indígenas e negros foram classificados como bárbaros.'],
+ ['O que defendia Sepúlveda?','Direito dos europeus de impor <b>governo despótico</b> aos indígenas "bárbaros", como plano divino.'],
+ ['Darwinismo social / Positivismo','Aplicação das ideias de Darwin à sociedade; hierarquizou raças e justificou a dominação europeia.'],
+ ['Silvio Romero e o branqueamento','A raça branca, mais numerosa pela imigração europeia, prevaleceria na mestiçagem.'],
+ ['O que é coronelismo?','Poder dos latifundiários ("coronéis") sobre os votos de quem vivia sob seu domínio, com violência e fraude (voto aberto).'],
+ ['De que relação o coronelismo é herdeiro?','Da relação <b>senhor × escravizado</b>.'],
+ ['Quem votava na República Velha?','Cerca de <b>3%</b> da população; mulheres e analfabetos eram excluídos.'],
+ ['Política do café com leite','Acordo entre os estados de <b>São Paulo e Minas Gerais</b> para alternar a presidência.'],
+ ['Origem do lema "Ordem e Progresso"','<b>Positivismo</b> de Comte: "o amor por princípio, a ordem por base e o progresso por fim".'],
+ ['Revoltas reprimidas na República Velha','<b>Canudos</b>, Federalista, <b>Chibata</b> (1910) e <b>Contestado</b>.'],
+ ['Vargas: "pai dos pobres" e "mãe dos ricos"','Dava direitos aos trabalhadores, mas não rompeu com a oligarquia nem fez reforma agrária.'],
+ ['Estado Novo (1937-1945)','Ditadura: <b>fechou o Congresso, extinguiu partidos, censurou a imprensa</b> e criou nova Constituição, sob discurso anticomunista.'],
+ ['O que foi o DIP?','Departamento de Imprensa e Propaganda: controlava cultura e imprensa e construía a imagem do líder.'],
+ ['Populismo','Governante que se apoia em projetos de inclusão, discursos emocionais e propaganda para obter apoio popular, sem mudar a estrutura social.'],
+ ['Skocpol: golpe × revolução','<b>Revolução:</b> muda política, relações sociais e economia. <b>Golpe:</b> só a esfera política, para interesses de grupos.'],
+ ['Golpe cívico-militar (Dreifuss)','Apoio de parlamentares, latifundiários, empresários, imprensa e Igreja, além dos militares.'],
+ ['AI-5 (13/12/1968)','Cassar políticos, proibir manifestações, suspender habeas corpus, fechar o Congresso: fase mais dura da ditadura.'],
+ ['Disciplinas que substituíram Filosofia e Sociologia','<b>EMC, OSPB e EPB</b> (Educação Moral e Cívica; Organização Social e Política Brasileira; Estudo dos Problemas Brasileiros).'],
+ ['Quando Filosofia e Sociologia voltaram à educação básica?','Em <b>2008</b>.']
+],
+c09:[
+ ['Indicador social','Medida, em geral <b>quantitativa</b>, sobre um aspecto da realidade social (renda, expectativa de vida, saneamento...).'],
+ ['Marcador social','Elemento que <b>diferencia pessoas e grupos</b> (idade, sexo, gênero, classe, raça/etnia, religião...).'],
+ ['Por que cruzar indicadores e marcadores?','Para comparar a qualidade de vida entre grupos e <b>revelar desigualdades</b> escondidas na média.'],
+ ['Censo','Recenseamento demográfico, em geral a cada 10 anos. O primeiro foi em 1872; o IBGE nasceu em 1934.'],
+ ['Pirâmide etária','Gráfico com <b>quantidade, sexo e idade</b> da população; ajuda a planejar políticas públicas.'],
+ ['Categorias de cor/raça do IBGE','<b>Branco, preto, pardo, amarelo e indígena</b> (autodeclaração). Negros = pretos + pardos (56,2% em 2019).'],
+ ['IDH','Combina <b>renda per capita, expectativa de vida e escolaridade</b>; varia de 0 a 1.'],
+ ['PIB','Soma dos <b>bens e serviços finais</b> produzidos em um período; só a dimensão econômica.'],
+ ['Por que o PIB per capita não mede desigualdade?','É uma <b>média</b>: esconde como a riqueza está distribuída.'],
+ ['Índice de Gini','Mede a <b>desigualdade de renda</b>: 0 = todos com a mesma renda; 1 = uma pessoa com toda a renda.'],
+ ['PEA','População Economicamente Ativa: ocupados + quem busca ocupação. Desalentados ficam de fora.'],
+ ['Salário mínimo × piso salarial','Mínimo: valor único nacional. Piso: varia por categoria/estado e vem de negociação sindical.'],
+ ['O que é inflação?','Aumento generalizado de preços, que reduz o <b>poder de compra</b> se os salários não acompanham. Medida pelo IPCA.'],
+ ['Burgueses × proletários','Burgueses: donos dos <b>meios de produção</b>. Proletários: só a <b>força de trabalho</b>.'],
+ ['Motor da história para Marx e Engels','A <b>luta de classes</b>.'],
+ ['Dupla jornada','Acúmulo de trabalho remunerado e trabalho doméstico, que recai sobretudo sobre as mulheres (88% das responsáveis).'],
+ ['Racismo ambiental','Discriminação racial na exposição a riscos ambientais e na exclusão das decisões (termo de Benjamin Chavis, 1981).'],
+ ['Constituição de 1988 e os povos indígenas','Reconheceu o Brasil como <b>multicultural e pluriétnico</b> e garantiu direitos indígenas; o Marco Temporal os ameaça.']
+],
+c12:[
+ ['Visão de trabalho de gregos e romanos','Trabalho intelectual/político = nobre, exige <b>ócio</b>; trabalho manual = rebaixamento social.'],
+ ['O que os colonizadores queriam, quanto ao trabalho?','<b>Dirigir</b> a mão de obra, não ser mão de obra; por isso usaram o trabalho escravizado.'],
+ ['"Bens semoventes"','Status jurídico dado a pessoas escravizadas (como o gado): propriedade de seus senhores.'],
+ ['Resquício da mentalidade escravocrata','Ideia de que, ao comprar o tempo de trabalho, <b>compra-se o trabalhador</b> (conflitos por horas extras, desconexão, danos morais).'],
+ ['Quando o Direito do Trabalho começou no Brasil?','Anos <b>1930</b>, com Vargas (jornada de 8h/dia e 48h/semana).'],
+ ['O que é a CLT e quando surgiu?','<b>Consolidação das Leis do Trabalho (1943)</b>: reuniu os decretos trabalhistas de Vargas; código do trabalho vigente.'],
+ ['Inspirações da legislação de Vargas','Constituições do <b>México (1917) e Alemanha (1919)</b> e a <b>Carta del Lavoro</b> italiana (1927).'],
+ ['Modernização autoritária','Industrialização e direitos concedidos <b>por um regime ditatorial</b>, com sindicatos controlados pelo Estado.'],
+ ['Os 5 requisitos da relação de emprego','<b>Pessoa física, onerosidade, subordinação, habitualidade e pessoalidade.</b>'],
+ ['Subordinação','O empregado <b>cumpre ordens e tem chefe</b>. Sem subordinação = autônomo.'],
+ ['Pessoalidade','O empregado <b>não pode ser substituído</b> por outra pessoa.'],
+ ['Pejotização','Transformar o vínculo de emprego em vínculo empresarial (contratar como <b>PJ</b>); se for fraude, a Justiça reconhece o vínculo.'],
+ ['Trabalho autônomo × precarizado','Autônomo = sem subordinação. Precarizado = há requisitos de emprego, mas os <b>direitos são ignorados</b>.'],
+ ['Art. 611-A e 611-B (CLT)','611-A: negociação coletiva pode prevalecer sobre a lei. 611-B: lista de direitos que <b>não podem ser reduzidos</b> (FGTS, 13º, férias...).'],
+ ['Princípio da Hipossuficiência','O trabalhador é o <b>lado mais fraco</b> e merece maior proteção legal.'],
+ ['O que é gig economy?','Trabalho por aplicativos e internet, com serviços eventuais e plataformas como Uber e iFood.'],
+ ['Argumento contra vínculo dos aplicativos (TST)','Não há <b>subordinação</b>: sem chefe nem horário fixo; trabalham quando e se quiserem.'],
+ ['Uberização','<b>Suposta precarização</b> do trabalho por plataformas: o trabalhador assume custos e fica sem proteção trabalhista.']
+]};
+
+/* ===== QUESTÕES OBJETIVAS =====
+   Formato: [cap, textoBase, fonte, enunciado, CORRETA, err1, err2, err3, err4, justificativa]
+   (as alternativas são embaralhadas na tela) */
+const QRAW = [
+['c02','Uma pesquisadora passou catorze meses morando em uma comunidade ribeirinha. Aprendeu a língua local, participou de festas e de mutirões e anotou diariamente o que via e vivia, procurando entender o ponto de vista dos moradores.','Situação elaborada para estudo.','O procedimento descrito corresponde ao método que Malinowski consagrou na Antropologia, chamado:','observação participante, na qual o pesquisador convive por longo período com o grupo para captar sua visão de mundo.','método comparativo evolucionista, que ordena as sociedades em estágios sucessivos.','difusionismo, que rastreia a origem de um traço cultural até um único centro.','análise estrutural, que busca a ordem inconsciente por trás dos termos de parentesco.','survey estatístico, em que um questionário padronizado é aplicado a grandes amostras.','Malinowski defendeu o trabalho de campo com <b>observação participante</b>: viver com o grupo, aprender língua e rituais, para apreender a totalidade de sua visão de mundo.'],
+['c02','"Os povos de caça e coleta são sobreviventes da infância da humanidade; nós, europeus, estamos no ápice do caminho que todos devem percorrer."','Frase construída para ilustrar o pensamento evolucionista do séc. XIX.','A frase expressa a concepção evolucionista de que:','as sociedades não ocidentais seriam etapas menos evoluídas de um percurso linear, único e obrigatório.','cada cultura segue um caminho próprio e não pode ser comparada com outra.','os traços culturais se espalham por contato entre povos vizinhos.','os costumes existem para manter a coesão moral do grupo.','a ordem inconsciente do pensamento é idêntica em todas as línguas.','Os evolucionistas (Morgan, Tylor, Frazer) viam as sociedades como "museus vivos" de estágios anteriores, com o Ocidente no ápice. Boas criticaria essa escala única.'],
+['c02','Um antropólogo recusa-se a comparar rituais de povos muito distantes para montar uma grande escala histórica. Prefere estudar, com profundidade, uma cultura em seu território, e só depois pensar em generalizações. Ele considera que cada cultura tem sua própria história e que devemos falar em "culturas", no plural.','Situação elaborada para estudo.','A postura do antropólogo é a de:','Franz Boas, que criticou o método comparativo e valorizou o estudo de cada cultura em suas especificidades.','Edward Tylor, que defendia estágios universais e a unidade psíquica da humanidade.','Perry e Rivers, que explicavam a civilização como difundida a partir do Egito.','Radcliffe-Brown, que buscava leis gerais sobre a função das instituições em qualquer sociedade.','Lévi-Strauss, que procurava as estruturas inconscientes comuns a todas as culturas.','Boas questionou o método comparativo, defendeu o estudo <b>caso a caso</b> em territórios delimitados e passou a usar <b>cultura no plural</b>.'],
+['c02','Em uma pesquisa de campo, um antropólogo descreve que as cerimônias de luto coletivo, os cantos e o choro compartilhado renovam os laços entre os membros do grupo e reforçam a obrigação de cada um para com a comunidade.','Situação elaborada para estudo, a partir da obra de Radcliffe-Brown sobre os ilhéus andamaneses.','Segundo Radcliffe-Brown, o papel social dessas práticas é:','manter e transmitir a força moral que a sociedade impõe aos indivíduos, preservando sua existência.','provar que a sociedade estudada está em um estágio inferior de evolução.','demonstrar que o costume foi difundido a partir de outro povo.','revelar a oposição entre termos de um sistema linguístico inconsciente.','expressar apenas crenças individuais, sem efeito sobre o grupo.','Para Radcliffe-Brown, a <b>função</b> de cerimônias, crenças e costumes é a manutenção e a transmissão geracional da força moral da sociedade.'],
+['c02','Em um estudo de parentesco, um pesquisador compara os termos usados para designar "tio", "primo" e "cunhado" a fonemas de uma língua: cada termo só tem sentido por sua relação com os outros, formando um sistema que os falantes não percebem conscientemente.','Situação elaborada para estudo.','A abordagem é característica do estruturalismo de:','Lévi-Strauss, influenciado por Saussure, que busca a ordem inconsciente e as relações entre os termos.','Malinowski, que prioriza a observação direta e a convivência com os nativos.','Morgan, que ordena os sistemas de parentesco em estágios de evolução.','Boas, que rejeita a comparação entre sistemas culturais distintos.','Frazer, que explica a magia pela unidade psíquica da humanidade.','Lévi-Strauss, a partir de Saussure, analisa as <b>relações</b> entre os termos (como fonemas) e a <b>estrutura inconsciente</b> que os organiza.'],
+['c02','Arqueólogos observam que a técnica do carro de guerra aparece em regiões muito distantes. Uma explicação sustenta que ela teve um único local de invenção e foi levada, por guerras, trocas e viagens, a povos vizinhos e depois a outros continentes.','Situação elaborada para estudo.','A explicação se baseia no:','difusionismo, que atribui as semelhanças culturais à transmissão entre povos.','evolucionismo, que vê todos os povos passando pelos mesmos estágios.','funcionalismo, que investiga a função social de cada instituição.','estruturalismo, que investiga a lógica inconsciente das relações sociais.','relativismo de Boas, que nega qualquer contato entre culturas.','O <b>difusionismo</b> explica semelhanças por <b>transmissão cultural</b> (conflitos, comércio, viagens), em contraponto à unidade psíquica evolucionista.'],
+
+['c04','Em um debate, alguém afirma: "No Brasil nunca houve racismo: todo mundo se misturou e conviveu na casa-grande e na senzala. Somos uma democracia racial."','Situação elaborada para estudo.','Do ponto de vista sociológico, a afirmação deve ser criticada porque:','a ideia de democracia racial é um mito, pois subestima a violência e a exclusão sofridas por pessoas escravizadas e seus descendentes.','Freyre jamais tratou das relações entre casa-grande e senzala.','a miscigenação prova que a sociedade brasileira é igualitária em todas as regiões.','a Sociologia brasileira nunca estudou as relações raciais.','o racismo só existiu em países que tiveram colonização patriarcal.','A obra de Freyre rompeu com a eugenia, mas a noção de democracia racial é um <b>mito</b> porque encobre a violência, a exclusão e o preconceito velado.'],
+['c04','Um prefeito nomeia primos e amigos para cargos importantes e diz aos jornalistas: "É tudo gente de confiança, quase da família. Aqui a gente resolve as coisas no abraço, sem burocracia."','Situação elaborada para estudo.','Na interpretação de Sérgio Buarque de Holanda, o episódio exemplifica:','o homem cordial, no qual o vínculo afetivo e pessoal se sobrepõe às regras impessoais e confunde público e privado.','a polidez como organização de defesa diante da sociedade.','o povo novo, formado pela fusão sincrética de três matrizes.','a democracia racial, que dissolve hierarquias pelo afeto.','o sentido da colonização, voltado ao mercado externo.','A "cordialidade" (do coração) favorece o <b>personalismo e o patrimonialismo</b>: relações afetivas e favores valem mais que regras gerais.'],
+['c04','"Após a abolição, a população negra enfrentou difíceis condições de integração à nova ordem de trabalho livre, com restrito acesso a direitos e à cidadania. A exclusão não resultava de uma inferioridade biológica, mas da forma como a sociedade escravista se converteu em sociedade de classes."','Síntese elaborada a partir da obra de Florestan Fernandes.','O raciocínio apresentado é típico de:','Florestan Fernandes, sociólogo marxista, que explica a exclusão do negro por razões sociais e de classe.','Nina Rodrigues, que via diferenças inatas entre as raças.','Silvio Romero, que previa o branqueamento da população.','Gobineau, que anunciava o desaparecimento do povo mestiço.','Darcy Ribeiro, que descrevia o povo brasileiro como "ninguém" por ser mestiço.','Em <i>A integração do negro na sociedade de classes</i> (1964), Florestan mostra o <b>fundo social</b> da questão negra, não um fundo racial biológico.'],
+['c04','Um jovem, descendente de imigrantes, de africanos e de indígenas, diz que não conhece a língua, a religião nem os costumes de nenhum de seus antepassados e que não se sente plenamente parte de nenhuma tradição.','Situação elaborada para estudo.','Na análise de Darcy Ribeiro, o sentimento do jovem se relaciona à:','"ninguendade", descaracterização das matrizes pela violência da formação do povo brasileiro.','vitória do mito da democracia racial sobre o preconceito.','valorização do homem cordial como modelo de conduta.','construção do conceito de colonialidade do poder.','difusão cultural a partir do Egito Antigo.','Para Darcy, a <b>violência</b> e a <b>ninguendade</b> (desindianização, desafricanização, deseuropeização) marcaram a formação do povo brasileiro.'],
+['c04','"Mesmo depois de 1822, o país continuou a produzir açúcar, café e minérios sobretudo para vender ao exterior, e sua economia seguiu organizada em função dos mercados externos."','Situação elaborada para estudo.','A permanência descrita remete à tese do "sentido da colonização", de:','Caio Prado Júnior, para quem o Brasil seguiu como fornecedor de produtos primários ao mercado externo.','Gilberto Freyre, para quem a colonização foi harmoniosa e igualitária.','Sérgio Buarque de Holanda, para quem o brasileiro é um homem cordial.','Florestan Fernandes, para quem o racismo é de origem biológica.','Marilena Chauí, para quem o Brasil nasceu de uma ruptura completa com o passado.','Caio Prado Júnior, em <i>Formação do Brasil contemporâneo</i>, destaca o <b>sentido da colonização</b>: produzir para o mercado externo, mesmo após a independência.'],
+['c04','"Um mito fundador é aquele que não cessa de encontrar novos meios para exprimir-se, novas linguagens, novos valores e ideias, de tal modo que, quanto mais parece ser outra coisa, tanto mais é a repetição de si mesmo."','CHAUÍ, Marilena. O mito fundador do Brasil. Folha de S.Paulo, 2 abr. 2000. (Fragmento).','Segundo a autora, o mito fundador tem como característica:','manter um vínculo com o passado como origem, repetindo-se sob novas formas e linguagens.','desaparecer assim que a sociedade se moderniza.','ser comprovado por pesquisas empíricas rigorosas.','descrever fielmente os fatos da conquista.','expressar apenas a visão dos colonizados.','O mito fundador impede o "trabalho da diferença temporal": o passado como origem permanece presente e se repete sob novas roupagens.'],
+
+['c05','Um país africano é independente desde 1960. No entanto, sua economia depende da exportação de matérias-primas, importa produtos industrializados, e seus currículos escolares valorizam quase só autores europeus, tratando saberes locais como "folclore".','Situação elaborada para estudo.','O quadro ilustra, para os estudos decoloniais, a:','colonialidade, permanência de estruturas econômicas e culturais coloniais após a independência.','decolonialidade, resistência plena às estruturas herdadas.','biopolítica, gestão estatal voltada à promoção da vida.','democracia racial, harmonia entre grupos étnicos.','observação participante, método de pesquisa de campo.','A <b>colonialidade</b> designa a manutenção de estruturas coloniais (divisão internacional do trabalho, eurocentrismo cultural) mesmo depois do fim do domínio formal.'],
+['c05','Um jovem negro alisa o cabelo, evita o sotaque de sua comunidade e imita os costumes dos colegas brancos porque acredita que só assim será aceito no ambiente de trabalho.','Situação elaborada para estudo.','Na teoria de Frantz Fanon, o comportamento remete às:','"máscaras brancas", mecanismos pelos quais a aceitação do negro exige assumir os padrões do colonizador.','"políticas da vida", em que o Estado cuida da saúde da população.','"tripla opressão", que combina raça, gênero e classe.','"colonialidade do poder", que mantém hierarquias entre países.','"pretuguês", influência africana no idioma brasileiro.','Fanon mostrou, em <i>Pele negra, máscaras brancas</i>, que a aceitação social do negro é condicionada à adoção da linguagem e dos comportamentos brancos.'],
+['c05','Operações policiais letais concentram-se em favelas, e a maioria das vítimas é negra. Autoridades tratam essas mortes como um custo aceitável para "proteger" o restante da cidade.','Situação elaborada para estudo.','Para Achille Mbembe, esse padrão exemplifica a:','necropolítica, em que o Estado decide, com critério racial, quais vidas podem ser sacrificadas.','biopolítica, que promove políticas de saúde e saneamento.','modernidade, que valoriza a ciência e o progresso.','difusão cultural, que espalha técnicas entre povos.','função social, que mantém a coesão moral do grupo.','<b>Necropolítica</b> é a gestão estatal da <b>morte</b>, direcionada sobretudo a pessoas negras e indígenas; opõe-se à biopolítica (gestão da vida).'],
+['c05','Em um país latino-americano independente há 200 anos, os cargos de direção em grandes empresas e no governo são ocupados, em sua maioria, por descendentes de europeus; indígenas e negros ocupam os postos de menor prestígio.','Situação elaborada para estudo.','Aníbal Quijano explicaria a situação pela:','colonialidade do poder, que mantém uma hierarquia racial eurocêntrica mesmo após a independência.','tripla opressão, conceito de Lélia Gonzalez sobre a mulher negra.','ninguendade, perda das matrizes do povo.','observação participante, método da Antropologia.','estratificação de classes, sem qualquer relação com raça.','Quijano mostra que a colonização é um <b>processo contínuo</b>: a ideologia racial eurocêntrica persiste, inclusive dentro dos países, nas esferas de poder.'],
+['c05','Uma empregada doméstica negra recebe menos que um colega homem branco de mesma escolaridade e ainda cuida sozinha da casa e dos filhos. Uma ativista afirma: "Nossa opressão combina raça, gênero e classe."','Situação elaborada para estudo.','A afirmação se aproxima do pensamento de:','Lélia Gonzalez, precursora do pensamento interseccional no Brasil.','Franz Boas, que defendia o estudo caso a caso das culturas.','Radcliffe-Brown, que estudou a função social das instituições.','Caio Prado Júnior, que analisou o sentido da colonização.','Silvio Romero, que defendia o branqueamento.','Lélia Gonzalez argumentou que a mulher negra sofre <b>tripla opressão (raça, gênero e classe)</b>, antecipando a interseccionalidade.'],
+['c05','No século XIX, discursos políticos afirmavam que povos africanos e asiáticos eram "atrasados" e precisavam ser "civilizados" pelas potências europeias, o que justificaria sua dominação.','Situação elaborada para estudo.','Esse discurso corresponde à:','Modernidade como ideologia eurocêntrica, que legitimou o colonialismo e o neocolonialismo.','decolonialidade, que critica o eurocentrismo.','biopolítica, que valoriza a vida dos colonizados.','observação participante, que respeita a cultura estudada.','função social das instituições.','A <b>Modernidade</b> tomou a cultura branca europeia como padrão e usou a "missão civilizatória" para legitimar a dominação de outros povos.'],
+
+['c08','Em uma cidade do interior, em 1915, os trabalhadores de uma fazenda votam, diante de capangas, no candidato indicado pelo dono das terras. Quem se recusa perde a moradia e o emprego.','Situação elaborada para estudo.','O quadro ilustra:','o coronelismo, poder dos grandes proprietários sobre os votos dos dependentes, sustentado pelo voto aberto.','o populismo, em que o governante usa propaganda e direitos concedidos.','a necropolítica, em que o Estado gere a morte da população.','o tecnicismo educacional da ditadura militar.','a redemocratização, que ampliou o sufrágio universal.','No <b>coronelismo</b>, os "coronéis" controlavam o voto aberto de quem vivia sob seu domínio — herança da relação senhor × escravizado.'],
+['c08','"Ordem e Progresso" é o lema inscrito na bandeira republicana brasileira, quase idêntico ao lema "o amor por princípio, a ordem por base e o progresso por fim".','Texto-síntese elaborado a partir do capítulo 8.','O lema revela a influência, na proclamação da República, do:','Positivismo de Auguste Comte.','marxismo de Karl Marx.','liberalismo de Adam Smith.','funcionalismo de Radcliffe-Brown.','estruturalismo de Lévi-Strauss.','Os republicanos influenciados por <b>Comte</b> viam a República como passo rumo a uma sociedade "positiva", organizada e evoluída aos moldes europeus.'],
+['c08','Em novembro de 1937, o presidente fechou o Congresso, extinguiu os partidos e censurou a imprensa, justificando as medidas com o perigo de uma revolução comunista.','Situação elaborada a partir do capítulo 8.','O episódio descreve:','o início do Estado Novo, ditadura legitimada pelo discurso anticomunista.','o golpe militar de 1964, que depôs João Goulart.','a Proclamação da República, em 1889.','a Revolução Constitucionalista de 1932.','o retorno à democracia com a Constituição de 1946.','O <b>Estado Novo</b> (1937-1945) foi um golpe com Constituição própria, usando o anticomunismo como pretexto para ampliar o poder do Estado.'],
+['c08','"O exercício do poder social real tem de ser legitimado. Ninguém obedece sem razão."','SOUZA, Jessé. A elite do atraso. Rio de Janeiro: Leya, 2017. (Fragmento).','No contexto do Estado Novo, a frase ajuda a entender o papel do DIP, que:','construía, pela propaganda e pela censura, a imagem do líder para legitimar o poder e obter apoio.','garantia a liberdade de imprensa e a pluralidade de opiniões.','promovia a reforma agrária pedida pelos camponeses.','fiscalizava o cumprimento do salário mínimo.','extinguiu a censura e libertou presos políticos.','O <b>DIP</b> controlava a cultura e a imprensa, censurava críticas e fabricava a imagem de "pai dos pobres", assegurando legitimidade e controle social.'],
+['c08','Em 31 de março de 1964, tropas saíram de Minas Gerais rumo ao Rio de Janeiro. Políticos, empresários, latifundiários, jornais e setores da Igreja apoiaram a derrubada do presidente, e a Marinha dos EUA iniciou a operação Brother Sam.','Situação elaborada a partir do capítulo 8.','O conjunto de apoios leva autores como René Dreifuss a caracterizar o episódio como golpe:','cívico-militar, articulado por militares e setores civis.','exclusivamente militar, sem participação da sociedade.','popular, conduzido pelos sindicatos e camponeses.','democrático, aprovado em plebiscito nacional.','de esquerda, preparado pelas reformas de base.','Para Dreifuss, o golpe de 1964 foi <b>cívico-militar</b>: contou com parlamentares, latifundiários, empresários, imprensa e Igreja, além do apoio dos EUA.'],
+['c08','Em 13 de dezembro de 1968, um ato permitiu ao governo cassar mandatos, proibir manifestações, suspender o habeas corpus e fechar o Congresso. Críticas ao regime passaram a ser tratadas como subversão.','Situação elaborada a partir do capítulo 8.','O ato descrito é:','o AI-5, que iniciou a fase mais dura do regime militar.','o AI-1, que elegeu Castelo Branco.','a Lei de Segurança Nacional de 1935.','a Constituição de 1988.','a Carta del Lavoro.','O <b>AI-5</b> (1968) é considerado o mais violento golpe contra a democracia: concentrou poderes, ampliou a censura e a repressão.'],
+['c08','Em 1975, uma estudante de Ensino Médio tem aulas de Educação Moral e Cívica, mas não de Sociologia nem de Filosofia, que haviam sido retiradas do currículo.','Situação elaborada a partir do capítulo 8.','A retirada dessas disciplinas explica-se porque o regime militar:','as via como ameaça, por estimularem a reflexão crítica, e preferia disciplinas disciplinadoras alinhadas ao governo.','considerava-as caras e pouco abrangentes para a educação básica.','desejava ampliar o ensino crítico nas escolas públicas.','seguia recomendações do movimento estudantil.','pretendia formar pesquisadores para as universidades.','A Sociologia era confundida com comunismo; EMC, OSPB e EPB tinham caráter <b>disciplinador</b>. As disciplinas só voltaram em <b>2008</b>.'],
+['c08','"Os bárbaros são naturalmente escravos; indígenas e negros são bárbaros; logo, indígenas e negros são naturalmente escravos."','Silogismo derivado das ideias de Aristóteles, apresentado no capítulo 8.','O raciocínio foi usado, na colonização, para:','justificar filosoficamente a escravização de indígenas e africanos.','defender a abolição imediata da escravidão.','afirmar a igualdade jurídica entre colonos e nativos.','combater a ideia de superioridade europeia.','criticar o tráfico de africanos.','Retomando Aristóteles ("escravo por natureza"), colonizadores e pensadores como Sepúlveda <b>naturalizaram</b> a escravidão.'],
+
+['c09','Um relatório informa que a expectativa de vida das mulheres brasileiras é de 80,1 anos e a dos homens, de 73,1 anos.','Situação baseada em dados do IBGE citados no capítulo 9.','No relatório, a expectativa de vida e o sexo são, respectivamente:','um indicador social e um marcador social, e seu cruzamento revela diferenças entre grupos.','um marcador social e um indicador social.','dois indicadores sociais, sem relação com desigualdades.','dois marcadores sociais, usados para calcular o PIB.','uma estimativa de renda e uma classe social.','A <b>expectativa de vida</b> é um indicador (medida quantitativa); o <b>sexo</b> é um marcador (diferencia grupos). Cruzá-los evidencia desigualdades.'],
+['c09','Em uma vila de 10 pessoas, uma recebe R$ 9.100 por mês e as outras nove recebem R$ 100 cada. A renda média é de R$ 1.000.','Situação elaborada para estudo.','O exemplo mostra que:','a renda média (como o PIB per capita) pode mascarar a desigualdade; o índice de Gini mediria essa concentração.','a renda média revela com precisão como a riqueza é repartida.','o IDH é o único índice capaz de medir desigualdade.','a vila é igualitária, pois a média é alta.','a desigualdade só pode ser medida pelo PIB.','Médias escondem a distribuição. O <b>Gini</b> mede a concentração de renda (0 = igualdade; 1 = uma pessoa com toda a renda).'],
+['c09','Dois municípios têm a mesma renda per capita. No primeiro, as pessoas vivem mais e estudam por mais anos; no segundo, a expectativa de vida e a escolaridade são baixas.','Situação elaborada para estudo.','A diferença seria captada pelo:','IDH, que combina renda, expectativa de vida e escolaridade.','PIB, que mede só a produção econômica.','Índice de Gini, que mede apenas a concentração de renda.','IPCA, que mede a inflação.','Censo de 1872.','O <b>IDH</b> (renda, saúde e educação) foi criado como contraponto ao PIB, que considera só a dimensão econômica.'],
+['c09','O País X tem índice de Gini de 0,25 e o País Y, de 0,58.','Situação elaborada para estudo.','Pode-se concluir que:','a renda é mais concentrada no País Y, pois quanto mais perto de 1, maior a desigualdade.','a renda é mais concentrada no País X, pois seu índice é menor.','os dois países têm a mesma desigualdade.','o País Y é mais igualitário, pois o índice é maior.','o Gini mede a inflação de cada país.','Gini = 0: todos têm a mesma renda; Gini = 1: uma pessoa detém toda a renda. Logo, Y é <b>mais desigual</b>.'],
+['c09','Uma comunidade quilombola vê o rio contaminado por uma mineradora e não é consultada sobre o licenciamento da atividade, enquanto bairros de renda alta ficam longe de qualquer risco.','Situação elaborada para estudo.','O caso ilustra, no campo, o:','racismo ambiental, que expõe populações negras e tradicionais a danos e as exclui das decisões.','mito da democracia racial.','conceito de ninguendade.','funcionamento da política do café com leite.','processo de uberização do trabalho.','Para Benjamin Chavis (1981), <b>racismo ambiental</b> é a exposição desproporcional de comunidades étnicas a riscos e sua exclusão das decisões ambientais.'],
+['c09','Um empresário é dono da fábrica, das máquinas e do terreno. Seus funcionários possuem apenas o próprio tempo e a capacidade de trabalhar, que vendem em troca de salário.','Situação elaborada para estudo.','Para Marx e Engels, essa relação opõe:','a burguesia, dona dos meios de produção, e o proletariado, que só tem a força de trabalho.','o indicador social ao marcador social.','a Antropologia à Sociologia.','o campo à cidade, sem relação com a produção.','o PIB ao IDH.','Marx e Engels definem <b>burgueses</b> (donos dos meios de produção) e <b>proletários</b> (só a força de trabalho); a luta de classes move a história.'],
+['c09','"Os direitos dos povos indígenas passaram a ser garantidos na Constituição apenas em 1988, que reconheceu o país como multicultural e pluriétnico. Desde então, esses direitos estão em disputa, como no debate do Marco Temporal."','Texto-síntese elaborado a partir do capítulo 9.','A Constituição de 1988 representou, para os povos indígenas:','o reconhecimento legal de seus direitos, inclusive à cultura e ao território.','a continuidade da tutela do Estatuto do Índio de 1973.','a proibição do uso de línguas indígenas.','o fim das disputas por territórios.','a integração obrigatória à cultura europeia.','A CF/1988 reconheceu o Brasil como <b>pluriétnico</b> e os direitos dos indígenas, rompendo com a lógica tutelar.'],
+['c09','Pesquisas mostram que 88% das mulheres são responsáveis pelo trabalho doméstico em seus lares e que, mesmo com maior escolaridade, elas recebem em média menos que os homens.','Dados do capítulo 9 (IBGE).','A situação indica:','a dupla jornada e a desigualdade de gênero no mercado de trabalho.','a igualdade plena entre homens e mulheres.','que a escolaridade elimina as desigualdades de renda.','um problema exclusivo de classes altas.','a ausência de relação entre gênero e trabalho.','O acúmulo de trabalho remunerado e doméstico é a <b>dupla jornada</b>; a renda menor revela desigualdade de gênero.'],
+
+['c12','Um fazendeiro colonial explica a seus filhos: "Nosso destino é mandar, organizar e governar. Trabalho de mãos é coisa de gente inferior, e o ócio é o que nos faz cidadãos."','Situação elaborada para estudo.','A fala reflete a visão herdada de gregos e romanos, segundo a qual:','o trabalho intelectual e político é nobre e exige ócio, enquanto o trabalho manual rebaixa socialmente.','todo trabalho tem o mesmo valor moral.','o trabalho braçal é a base da cidadania.','a escravidão é incompatível com a ordem social.','o ócio é um defeito moral que deve ser combatido.','Essa visão foi importada na colonização: os colonizadores queriam <b>dirigir</b> a mão de obra, e por isso escravizaram indígenas e africanos.'],
+['c12','Uma gerente liga a seus subordinados às 22h de domingo, exige resposta imediata a mensagens e diz: "A empresa paga o seu salário, então o seu tempo é da empresa."','Situação elaborada para estudo.','A atitude revela um resquício da mentalidade escravocrata porque:','supõe que, ao comprar o tempo de trabalho, a empresa compra o trabalhador por inteiro.','respeita o direito à desconexão fora do expediente.','segue o limite constitucional de jornada.','reconhece o trabalhador como lado mais fraco da relação.','cumpre as regras de remuneração das horas extras.','A ideia de que <b>comprar o tempo de trabalho é comprar o trabalhador</b> gera conflitos sobre descanso, horas extras e desconexão.'],
+['c12','Carlos é médico, atende em uma clínica, define os próprios horários, emite nota fiscal como pessoa jurídica e não recebe ordens de nenhum chefe.','Situação elaborada para estudo.','Para a CLT, Carlos não é empregado porque lhe falta, principalmente, a:','subordinação, já que não tem chefe nem cumpre ordens.','capacidade de ser pessoa física.','habilidade técnica para exercer a função.','necessidade de remuneração.','possibilidade de trabalhar mais de uma vez por semana.','Sem <b>subordinação</b> há trabalho <b>autônomo</b>, não relação de emprego (e autônomo não significa precarizado).'],
+['c12','Uma empresa demite seus empregados e os recontrata como "pessoas jurídicas", mantendo os mesmos horários, chefes e tarefas.','Situação elaborada para estudo.','A prática é chamada de:','pejotização, que pode ser reconhecida como fraude pela Justiça do Trabalho.','uberização, exclusiva de plataformas digitais.','voluntariado, regulado por lei específica.','piso salarial negociado por sindicatos.','mais-valia, conceito do PIB.','<b>Pejotização</b> é transformar o vínculo de emprego em vínculo empresarial; havendo os requisitos de emprego, o juiz pode reconhecer o vínculo.'],
+['c12','Um acordo coletivo propõe suprimir o 13º salário e as férias remuneradas dos empregados de uma empresa.','Situação elaborada a partir do capítulo 12.','Pela CLT reformada, o acordo é:','inválido, pois o art. 611-B lista direitos que não podem ser reduzidos nem por negociação coletiva.','válido, pois o art. 611-A permite negociar qualquer direito.','obrigatório, por determinação do Ministério da Fazenda.','válido, desde que aprovado pelo empregador.','aplicável apenas aos autônomos.','O <b>art. 611-B</b> protege direitos como 13º, férias, FGTS, salário mínimo e repouso semanal, que não podem ser reduzidos.'],
+['c12','"Os decretos de Vargas foram reunidos em 1943. Eles garantiam direitos aos trabalhadores, mas também os tornavam dependentes do Estado, que controlava os sindicatos."','Texto-síntese elaborado a partir do capítulo 12.','O conjunto de leis descrito é a:','Consolidação das Leis do Trabalho (CLT), exemplo de modernização autoritária.','Lei do Ventre Livre.','Carta del Lavoro, aprovada no Brasil em 1943.','Reforma Trabalhista de 2017.','Constituição de 1934.','A <b>CLT (1943)</b> reuniu decretos varguistas, inspirados em México, Alemanha e Itália; direitos concedidos com controle estatal.'],
+['c12','Um entregador de aplicativo escolhe seus horários, pode recusar corridas e não tem chefe. Ele paga à plataforma cerca de 20% de cada entrega.','Situação elaborada a partir do capítulo 12.','O argumento mais usado pela corrente majoritária do TST para negar o vínculo de emprego é a ausência de:','subordinação, pois não há chefe nem horário fixo.','pessoa física, pois ele é uma empresa.','onerosidade, pois não há pagamento.','habitualidade, pois ele nunca trabalha.','pessoalidade, pois qualquer um pode fazer a entrega.','O ministro Ives Gandra Martins Filho destaca a falta de <b>subordinação</b>. A <b>uberização</b> é o termo para a suposta precarização desse trabalho.']
+];
+
+/* ===== DISCURSIVAS =====
+   crit: [texto esperado, [palavras-chave]] — cada critério vale 2,0 pts */
+const DISC = [
+{id:'d02a',cap:'c02',enun:'Explique por que a expressão "museus vivos" resume o etnocentrismo do evolucionismo e como o difusionismo contestou a ideia de unidade psíquica.',
+ crit:[['Para o evolucionismo, as sociedades ocidentais seriam o ápice de um caminho linear; as demais ("selvagens") seriam "museus vivos", amostras de etapas anteriores da evolução humana.',['museus vivos','estágio','linear','ocidenta','etapa']],
+ ['O difusionismo explicou semelhanças culturais pela transmissão cultural (conflitos, comércio, exploração, viagens) e não pela unidade psíquica.',['transmiss','difus','comércio','viagens','unidade psíquica']],
+ ['Crítica ao difusionismo: usava os mesmos métodos especulativos do evolucionismo (ex.: origem de toda civilização no Egito).',['especulativ','egito','mesmos métodos']]]},
+{id:'d02b',cap:'c02',enun:'Explique em que consiste a observação participante de Malinowski e qual seria, segundo ele, o principal obstáculo ao trabalho do antropólogo.',
+ crit:[['Consiste em conviver por longo período com a sociedade estudada, aprendendo sua língua e seus rituais e vivendo situações do cotidiano.',['conviv','língua','ritua','campo','longo']],
+ ['Objetivo: captar a totalidade da visão de mundo de determinada cultura (inserção e exercício de imaginação).',['totalidade','visão de mundo','cultura']],
+ ['O principal obstáculo é o próprio antropólogo, isto é, seus preconceitos (revelados nos diários de campo publicados em 1967).',['preconceito','ele mesmo','diário','obstáculo']]]},
+{id:'d02c',cap:'c02',enun:'Segundo Lévi-Strauss, por que o tabu do incesto é um bom exemplo de regra universal e qual é seu efeito sobre as relações sociais? Relacione com a influência de Saussure.',
+ crit:[['É uma regra presente em todas as culturas humanas, apesar da pluralidade que as caracteriza (única regra social com caráter de universalidade).',['universal','todas as culturas','regra']],
+ ['Ao proibir o casamento entre parentes próximos, as famílias são impelidas a estabelecer alianças e laços sociais entre si.',['alianças','laços','vínculos','famílias']],
+ ['Influência de Saussure: a língua como sistema de relações de oposição; Lévi-Strauss analisa relações entre termos (fonemas/parentesco) e a ordem inconsciente.',['saussure','fonema','inconsciente','relações','sistema','estrutur']]]},
+
+{id:'d04a',cap:'c04',enun:'Apresente as três matrizes do povo brasileiro segundo Darcy Ribeiro e explique o que ele chama de "ninguendade".',
+ crit:[['As três matrizes são a tupi (indígena), a lusa (portuguesa) e a africana, cuja fusão deu lugar a um "povo novo".',['tupi','lusa','africana','indígena','portugues']],
+ ['A violência (escravização de africanos e indígenas) é um dos elementos marcantes da formação desse povo.',['violência','escraviza']],
+ ['Ninguendade é a descaracterização das matrizes: desindianização, desafricanização e deseuropeização.',['ninguendade','descaracteriza','desindianiza','desafricaniza','deseuropeiza']]]},
+{id:'d04b',cap:'c04',enun:'Explique a abordagem de Florestan Fernandes (matriz teórica e obra de 1964) e por que, para ele, a questão negra tem fundo social e não racial.',
+ crit:[['Sociólogo de orientação marxista (materialismo histórico), estudou a estrutura de classes e o capitalismo dependente no Brasil.',['marx','classes','materialismo','dependente','capitalis']],
+ ['Em A integração do negro na sociedade de classes (1964) analisou as difíceis condições de integração dos negros e os restritos espaços legais para o exercício da cidadania.',['integração do negro','cidadania','1964','condições']],
+ ['A exclusão decorre da passagem da sociedade escravista à capitalista (fundo social), não de uma suposta inferioridade racial.',['social','escravista','transição','exclusão','racial']]]},
+{id:'d04c',cap:'c04',enun:'Segundo Marilena Chauí, o que é um mito fundador e por que ele "não cessa de se repetir"? Cite um dos constituintes do mito fundador brasileiro.',
+ crit:[['Mito, no sentido antropológico, é uma solução imaginária para tensões e contradições que não encontram solução na realidade.',['imaginária','tensões','contradições','solução']],
+ ['O mito fundador mantém vínculo com o passado como origem e encontra sempre novas linguagens, valores e ideias: quanto mais parece outra coisa, mais repete a si mesmo.',['passado','origem','repet','novas linguagens']],
+ ['Constituintes: visão do paraíso; história providencialista; milenarismo de Joaquim de Fiore; governante como "rei pela graça de Deus".',['paraíso','providencial','milenarismo','rei','graça de deus']]]},
+
+{id:'d05a',cap:'c05',enun:'Explique o humanismo radical de Frantz Fanon e a ideia de "máscaras brancas".',
+ crit:[['Para Fanon, o pensamento colonial organizou o mundo racial e territorialmente, colocando o branco como universal e o negro na alienação colonial (sujeito visto como objeto).',['alienação','universal','colonial','racial']],
+ ['"Máscaras brancas": a aceitação do negro na sociedade exige adotar a linguagem e os comportamentos do colonizador (mecanismos de dominação).',['máscaras','aceitação','linguagem','colonizador']],
+ ['Humanismo radical: devolver a humanidade negada às pessoas negras, romper com a falsa universalidade europeia e reposicionar a noção de humanidade.',['humanidade','universalidade','reposicion','romper']]]},
+{id:'d05b',cap:'c05',enun:'Diferencie biopolítica (Foucault) e necropolítica (Mbembe) e dê um exemplo de necropolítica.',
+ crit:[['Biopolítica/biopoder: poder do Estado sobre a vida, por meio de políticas que promovem e prolongam a vida e a saúde (saneamento, alimentação, controle de doenças).',['vida','saúde','saneamento','promov','gestão da vida']],
+ ['Necropolítica: o Estado decide quem vive e quem morre; promove a morte de pessoas oprimidas, com critério racial (negros e indígenas).',['morte','racial','negr','indígena','decide']],
+ ['Exemplo coerente: violência policial letal, desigualdade no acesso à UTI/saúde, extermínio de populações pobres e negras.',['polícia','policial','saúde','uti','favela','extermínio','genocídio','hospital']]]},
+{id:'d05c',cap:'c05',enun:'Explique a "colonialidade do poder" de Aníbal Quijano e por que ela mostra que a colonização não terminou com as independências.',
+ crit:[['A colonização é entendida como processo contínuo, que extrapola as barreiras políticas e cronológicas, perpetuando a dominação das metrópoles europeias.',['contínuo','processo','independência','perpetua']],
+ ['Base: ideologia racial eurocêntrica que vê brancos como raça superior e colonizados/descendentes não brancos como inferiores.',['racial','eurocêntrica','superior','raça']],
+ ['Persiste hoje: entre países (desenvolvidos × ex-colônias) e dentro deles, com esferas de poder ocupadas majoritariamente por homens brancos.',['desenvolvidos','esferas de poder','homens brancos','econômic','político']]]},
+
+{id:'d08a',cap:'c08',enun:'Caracterize o autoritarismo da República Velha, citando a política do café com leite, a restrição do voto e um exemplo de revolta reprimida com violência.',
+ crit:[['Política do café com leite: acordo entre São Paulo e Minas Gerais, os estados economicamente mais importantes, para alternar o poder.',['café com leite','são paulo','minas']],
+ ['Voto restrito: cerca de 3% da população votava; mulheres e analfabetos eram excluídos; o povo ficava fora das decisões.',['3%','mulheres','analfabetos','restrito','voto']],
+ ['Revoltas reprimidas: Canudos, Revolta da Chibata (1910), Contestado, Federalista (com mortes, prisões, tortura).',['canudos','chibata','contestado','federalista']]]},
+{id:'d08b',cap:'c08',enun:'Explique o contexto e o apoio do golpe de 1964 e as consequências do AI-5.',
+ crit:[['Contexto: Guerra Fria, medo do comunismo, reformas de base de Jango e discurso anticomunista.',['guerra fria','comunis','reformas de base','jango']],
+ ['Apoio: golpe cívico-militar (parlamentares, latifundiários, empresários, imprensa, setores da Igreja) e apoio dos EUA (Brother Sam).',['cívico-militar','empresários','imprensa','igreja','eua','brother sam','estados unidos']],
+ ['AI-5 (1968): cassar mandatos, fechar o Congresso, suspender habeas corpus, ampliar censura e repressão (torturas, perseguições).',['ai-5','cassar','habeas corpus','censura','tortura','congresso']]]},
+{id:'d08c',cap:'c08',enun:'Explique por que a Filosofia e a Sociologia foram retiradas do Ensino Médio na ditadura, o que as substituiu e quando voltaram.',
+ crit:[['Foram retiradas do currículo (1971) por serem vistas como ameaça, pois estimulavam a reflexão crítica; a Sociologia era confundida com comunismo.',['ameaça','crítica','comunismo','1971','subversiv']],
+ ['Foram substituídas por Educação Moral e Cívica (EMC), OSPB e EPB, disciplinas disciplinadoras alinhadas ao governo; ensino tecnicista (MEC-USAID).',['moral e cívica','ospb','epb','tecnicista','usaid']],
+ ['Só voltaram à educação básica em 2008, décadas depois do fim do regime.',['2008']]]},
+{id:'d08d',cap:'c08',enun:'Como Aristóteles, Sepúlveda e o evolucionismo social/positivismo foram usados para justificar a dominação de indígenas e negros?',
+ crit:[['Aristóteles: tese do "escravo por natureza" (bárbaros naturalmente escravos), base do silogismo que classifica indígenas e negros como bárbaros.',['aristóteles','natureza','bárbaro','silogismo']],
+ ['Sepúlveda: os europeus teriam o direito de impor governo despótico aos indígenas, "bárbaros" não educados no cristianismo, como plano divino.',['sepúlveda','despótico','cristian','divino']],
+ ['Positivismo/darwinismo social e racismo científico (Gobineau, Nina Rodrigues, Silvio Romero): hierarquia das raças e branqueamento.',['darwinismo','positivis','branqueamento','gobineau','nina rodrigues','romero','raça']]]},
+
+{id:'d09a',cap:'c09',enun:'Mostre, com dados ou argumentos do capítulo, como a desigualdade de gênero aparece no trabalho e na renda no Brasil.',
+ crit:[['88% das mulheres são responsáveis pelo trabalho doméstico, o que gera a dupla jornada.',['88','doméstico','dupla jornada']],
+ ['Mesmo com mais escolaridade (ex.: ensino superior 29,75% × 21,5%), as mulheres ganham menos (cerca de R$ 590 a menos).',['escolaridade','renda','590','menos','ensino superior']],
+ ['A participação feminina no mercado de trabalho caiu na pandemia (53,3% → 45,8%) e a violência contra a mulher se agravou.',['53,3','45,8','pandemia','violência']]]},
+{id:'d09b',cap:'c09',enun:'Explique por que o salário mínimo "nominal" não costuma bastar às famílias e qual o efeito da inflação sobre ele.',
+ crit:[['A Constituição (art. 7º) diz que o mínimo deve atender necessidades vitais (moradia, alimentação, educação, saúde etc.) e preservar o poder aquisitivo.',['constituição','necessidades','vitais','poder aquisitivo','art. 7']],
+ ['O DIEESE mostra que o salário mínimo necessário é quase 3 vezes o nominal (ex.: R$ 6.527,67 contra R$ 1.212).',['dieese','necessário','nominal','três vezes','6.527']],
+ ['Inflação é o aumento generalizado de preços; se os salários não acompanham, cai o poder de compra, e os mais pobres são os mais prejudicados.',['inflação','poder de compra','preços','pobres','ipca']]]},
+{id:'d09c',cap:'c09',enun:'Segundo Marx e Engels, o que diferencia burgueses e proletários e por que a luta de classes é o "motor da história"?',
+ crit:[['Burgueses são os donos dos meios de produção (máquinas, imóveis, ferramentas...); proletários só dispõem de sua força de trabalho e de seu tempo.',['meios de produção','força de trabalho','burgue','proletári']],
+ ['Os grandes fenômenos históricos se relacionam às disputas entre classes: a burguesia explora e os trabalhadores lutam por direitos (e, às vezes, revoluções).',['luta de classes','motor','explora','direitos','revolu']],
+ ['Mais-valia (parte do trabalho apropriada pelo burguês) e consciência de classe (identificar-se como parte de uma classe).',['mais-valia','consciência de classe','mais valia']]]},
+{id:'d09d',cap:'c09',enun:'Defina racismo ambiental e dê um exemplo rural e um urbano.',
+ crit:[['Definição: discriminação racial na exposição de comunidades étnicas e minoritárias a riscos e resíduos, e sua exclusão das decisões ambientais (termo de Benjamin Chavis, 1981).',['chavis','exposição','resíduos','discriminação','exclusão','decisões']],
+ ['Rural: quilombolas e indígenas sofrem tomada e degradação de territórios por mineradoras, agronegócio e empreiteiras.',['quilombola','indígena','mineradora','agronegócio','território']],
+ ['Urbano: falta de saneamento, drenagem, água e áreas verdes nos bairros mais pobres e menos brancos (direito à cidade).',['saneamento','esgoto','áreas verdes','bairro','periferia','cidade']]]},
+
+{id:'d12a',cap:'c12',enun:'Explique a origem da CLT, suas inspirações e por que se fala em "modernização autoritária".',
+ crit:[['Os decretos trabalhistas de Vargas (anos 1930; jornada de 8h/48h) foram reunidos em 1943 na CLT, vigente até hoje.',['1943','decretos','clt','vargas','1930']],
+ ['Inspirou-se nas constituições do México (1917) e da Alemanha (1919) e na Carta del Lavoro de Mussolini (1927).',['méxico','alemanha','carta del lavoro','mussolini','itália']],
+ ['Modernização autoritária: industrialização e direitos concedidos por uma ditadura, que tornava os trabalhadores dependentes do Estado e controlava os sindicatos.',['autoritária','dependent','sindicato','controle','ditadura']]]},
+{id:'d12b',cap:'c12',enun:'Sobre a Reforma Trabalhista de 2017, explique a polêmica dos arts. 611-A e 611-B e o princípio da hipossuficiência.',
+ crit:[['Art. 611-A: acordos e convenções coletivas podem prevalecer sobre a lei, inclusive reduzindo direitos (jornada, teletrabalho, troca de feriados).',['611-a','negociação','acordo','convenção','prevalec','legislado']],
+ ['Art. 611-B: lista direitos que não podem ser reduzidos (FGTS, 13º, férias, salário mínimo, repouso semanal, horas extras...).',['611-b','fgts','13º','férias','salário mínimo']],
+ ['Princípio da hipossuficiência: o trabalhador é o lado mais fraco e precisa de proteção; a reforma é criticada por fortalecer os empregadores.',['hipossuficiência','lado mais fraco','proteção','empregador']]]},
+{id:'d12c',cap:'c12',enun:'Diferencie trabalho autônomo e trabalho precarizado e explique o que é pejotização.',
+ crit:[['Autônomo é quem presta serviços sem subordinação (médico, advogado, quem vende marmitas): não é empregado, mas isso não significa precarização.',['autônomo','subordina','não é empregado']],
+ ['Precarização: ocorre quando os requisitos do emprego estão presentes e o empregador ignora os direitos (não assina carteira ou descumpre a lei).',['precariza','requisitos','direitos','carteira']],
+ ['Pejotização: transformar o vínculo de emprego em vínculo empresarial (PJ); se houver fraude, a Justiça pode reconhecer o vínculo.',['pj','pessoa jurídica','pejotiza','fraude']]]}
+];
+
+/* ===== VERDADEIRO OU FALSO [cap, afirmação, verdadeiro?, explicação] ===== */
+const VF = [
+['c02','Para o evolucionismo, todas as sociedades passariam por estágios em sequência obrigatória e linear.',true,'Esse é o postulado dos <b>estágios</b>.'],
+['c02','Franz Boas defendia o método comparativo e usava o conceito de cultura no singular.',false,'Boas <b>criticou</b> o método comparativo e usava <b>cultura no plural</b>.'],
+['c02','Os difusionistas explicavam as semelhanças culturais pela unidade psíquica da humanidade.',false,'Eles as explicavam pela <b>transmissão cultural</b>; a unidade psíquica é postulado evolucionista (e foi criticada).'],
+['c02','Malinowski sustentava que o antropólogo deveria conviver por longo período com a sociedade estudada.',true,'É a <b>observação participante</b>.'],
+['c02','Para Lévi-Strauss, o tabu do incesto é uma regra universal que estimula alianças entre famílias.',true,'Presente em todas as culturas, cria laços sociais.'],
+['c02','Para Radcliffe-Brown, a função social dos costumes é manter e transmitir a força moral da sociedade.',true,'Base do funcionalismo.'],
+['c04','Freyre rompeu com a eugenia racial, que via a miscigenação como degeneração do povo.',true,'Sua principal contribuição.'],
+['c04','"Cordial", em Sérgio Buarque de Holanda, significa bondade e polidez.',false,'Significa <b>coração, emoção</b> (sentido etimológico); o conceito é uma <b>crítica</b>.'],
+['c04','Florestan Fernandes tinha orientação weberiana.',false,'Florestan era <b>marxista</b>; a perspectiva weberiana é a de Sérgio Buarque.'],
+['c04','As três matrizes de Darcy Ribeiro são a tupi, a lusa e a africana.',true,'Fusão que gerou o "povo novo".'],
+['c04','Para Caio Prado Júnior, após a independência o Brasil deixou de ser fornecedor de produtos primários.',false,'Ele destaca a <b>permanência</b> desse papel (sentido da colonização).'],
+['c04','O Estatuto do Índio (1973) refletiu uma demanda dos próprios povos indígenas.',false,'Foi imposto pelo Estado, que tutelava; trouxe poucos benefícios reais.'],
+['c05','Colonialidade e colonialismo são sinônimos: ambos terminam com as independências.',false,'A colonialidade é a <b>permanência</b> das estruturas coloniais após as independências.'],
+['c05','A Modernidade, como ideologia eurocêntrica, legitimou o colonialismo com a "missão civilizatória".',true,'Tratou os não europeus como atrasados.'],
+['c05','Aníbal Quijano é um dos precursores do conceito de colonialidade (do poder).',true,'Sociólogo peruano.'],
+['c05','Para Mbembe, a necropolítica é a política que promove e prolonga a vida.',false,'Isso é a biopolítica; a <b>necropolítica</b> gere a <b>morte</b>.'],
+['c05','O neocolonialismo refere-se à colonização da África e da Ásia a partir do século XIX.',true,'Segundo o capítulo.'],
+['c05','Fanon propôs o humanismo radical para devolver a humanidade negada às pessoas negras.',true,'E romper com a falsa universalidade europeia.'],
+['c08','Na República Velha, cerca de 3% da população votava; mulheres e analfabetos eram excluídos.',true,'O povo ficava fora das decisões.'],
+['c08','A política do café com leite era um acordo entre São Paulo e Rio Grande do Sul.',false,'Era entre <b>São Paulo e Minas Gerais</b>.'],
+['c08','O coronelismo é visto como herdeiro da relação entre senhores e escravizados.',true,'Poder pessoal e econômico que se perpetuou.'],
+['c08','O Estado Novo (1937-1945) fechou o Congresso e extinguiu os partidos políticos.',true,'Com pretexto anticomunista.'],
+['c08','Segundo Skocpol, o golpe de Estado transforma profundamente a estrutura social e econômica.',false,'Isso é a <b>revolução</b>; o golpe fica restrito à esfera política.'],
+['c08','O AI-5 (1968) ampliou os poderes do governo militar, inclusive suspendendo o habeas corpus.',true,'Início da fase mais dura.'],
+['c08','Filosofia e Sociologia voltaram a ser obrigatórias logo após o fim da ditadura, em 1985.',false,'Só em <b>2008</b>.'],
+['c08','O lema "Ordem e Progresso" foi inspirado no Positivismo de Comte.',true,'"O amor por princípio, a ordem por base e o progresso por fim".'],
+['c09','Indicador social e marcador social são sinônimos.',false,'Indicador = medida; marcador = elemento que diferencia grupos.'],
+['c09','O IDH combina renda, expectativa de vida e escolaridade.',true,'Varia de 0 a 1.'],
+['c09','Um índice de Gini igual a 1 significa que todos têm a mesma renda.',false,'Gini 0 = igualdade; <b>1 = uma só pessoa com toda a renda</b>.'],
+['c09','O PIB per capita é uma média que pode mascarar desigualdades.',true,'Por isso há o Gini e o IDH.'],
+['c09','Segundo os estudos científicos, raça é um conceito biológico sólido entre humanos.',false,'É uma <b>construção social e histórica</b>.'],
+['c09','A população negra (pretos + pardos) era maioria no Brasil em 2019, cerca de 56%.',true,'9,4% pretos + 46,8% pardos.'],
+['c09','O IBGE realizou todos os censos brasileiros, desde o primeiro.',false,'O 1º censo é de 1872 (Império); o IBGE foi criado em 1934.'],
+['c09','A expressão "racismo ambiental" foi cunhada por Benjamin Chavis Jr. em 1981.',true,'Estudou resíduos tóxicos em comunidades negras nos EUA.'],
+['c12','Na visão herdada de gregos e romanos, o trabalho manual era um rebaixamento social.',true,'O trabalho intelectual/político era valorizado e exigia ócio.'],
+['c12','A CLT foi organizada em 1943, reunindo decretos de Vargas.',true,'Segue vigente, com reformas.'],
+['c12','Trabalho autônomo é sempre trabalho precarizado.',false,'Autônomo (sem subordinação) ≠ precarizado (requisitos presentes e direitos ignorados).'],
+['c12','O empregado cumpre ordens e tem chefe: é o requisito da subordinação.',true,'Sem ele, o trabalhador é autônomo.'],
+['c12','A Reforma Trabalhista de 2017 tratou de terceirização e de reforma previdenciária.',false,'Esses temas <b>nunca estiveram na CLT</b>.'],
+['c12','Quando uma empresa contrata uma pessoa jurídica, o vínculo é empresarial e não trabalhista (salvo fraude).',true,'Se for fraude (pejotização), a Justiça pode reconhecer o vínculo.'],
+['c12','Pelo art. 611-B, o 13º salário e o FGTS não podem ser reduzidos por negociação coletiva.',true,'São direitos protegidos.'],
+['c12','"Uberização" designa a suposta precarização do trabalho por plataformas.',true,'O trabalhador assume custos e fica sem proteção trabalhista.']
+];
+
+/* ===== LIGUE OS PARES ===== */
+const PARES = {
+c02:[['Unidade psíquica','Toda a espécie humana teria o mesmo modo de pensar'],['Difusionismo','Semelhanças explicadas pela transmissão entre povos'],['Franz Boas','Cultura no plural; estudo caso a caso'],['Malinowski','Observação participante'],['Radcliffe-Brown','Função social: manter a força moral da sociedade'],['Lévi-Strauss','Tabu do incesto e estrutura inconsciente']],
+c04:[['Gilberto Freyre','Mito da democracia racial'],['Sérgio Buarque de Holanda','Homem cordial'],['Florestan Fernandes','Integração do negro na sociedade de classes'],['Darcy Ribeiro','Povo novo e ninguendade'],['Caio Prado Júnior','Sentido da colonização'],['Marilena Chauí','Mito fundador do Brasil']],
+c05:[['Colonialismo','Dominação europeia de povos e territórios'],['Modernidade','Ideologia eurocêntrica de "missão civilizatória"'],['Colonialidade','Estruturas coloniais que persistem após a independência'],['Decolonialidade','Resistência ao eurocentrismo e valorização de saberes'],['Necropolítica (Mbembe)','Estado que decide quem vive e quem morre'],['Pretuguês (Lélia)','Influência africana no português do Brasil']],
+c08:[['Coronelismo','Poder dos latifundiários sobre o voto'],['Café com leite','Acordo entre São Paulo e Minas Gerais'],['Estado Novo','Ditadura de Vargas (1937-1945)'],['DIP','Propaganda e censura do Estado Novo'],['AI-5','Fase mais dura da ditadura militar (1968)'],['Golpe (Skocpol)','Muda só a esfera política, não a estrutura social']],
+c09:[['Indicador social','Medida quantitativa de um aspecto social'],['Marcador social','Elemento que diferencia grupos (gênero, raça, classe)'],['IDH','Renda, expectativa de vida e escolaridade'],['Índice de Gini','Concentração de renda, de 0 a 1'],['PIB','Soma dos bens e serviços finais produzidos'],['PEA','Ocupados e pessoas em busca de ocupação']],
+c12:[['Pessoa física','Empresas contratadas não formam vínculo de emprego'],['Onerosidade','Há pagamento de salário'],['Subordinação','Cumprir ordens de um chefe'],['Habitualidade','Trabalho não eventual, com constância'],['Pessoalidade','Não pode ser substituído por outra pessoa'],['Pejotização','Transformar empregado em PJ']]
+};
+
+/* ===== LINHAS DO TEMPO (já na ordem correta) ===== */
+const TEMPOS = [
+ {t:'Era Vargas', itens:[['1930','Golpe que leva Vargas ao poder'],['1932','Revolução Constitucionalista (SP)'],['1934','Nova Constituição; Vargas eleito indiretamente'],['1935','ANL, Lei de Segurança Nacional e Intentona Comunista'],['1937','Golpe e início do Estado Novo'],['1943','Criação da CLT'],['1945','Queda de Vargas']]},
+ {t:'Do populismo à ditadura', itens:[['1946','Início da Quarta República'],['1956','Posse de Juscelino Kubitschek'],['1961','Renúncia de Jânio Quadros'],['1963','Plebiscito restabelece o presidencialismo'],['1964','Golpe contra João Goulart; AI-1'],['1968','AI-5'],['1985','Fim do regime militar']]},
+ {t:'Intérpretes do Brasil (pela data da obra)', itens:[['1933','Freyre: Casa-grande & senzala'],['1936','Sérgio Buarque: Raízes do Brasil'],['1942','Caio Prado Jr.: Formação do Brasil contemporâneo'],['1964','Florestan: A integração do negro na sociedade de classes'],['1995','Darcy Ribeiro: O povo brasileiro']]},
+ {t:'Escolas da Antropologia', itens:[['Fim do séc. XIX','Evolucionismo (Morgan, Tylor, Frazer)'],['Início do séc. XX','Difusionismo (Perry, Rivers, Elliot Smith)'],['Anos 1900-40','Boas, Radcliffe-Brown e Malinowski: trabalho de campo'],['1916','Saussure: Curso de Linguística Geral'],['1955','Lévi-Strauss: Estruturas elementares do parentesco']]}
+];
+
+/* ===== QUEM É QUEM [nome, datas, cap, obra/conceito, ideia] ===== */
+const AUTORES = [
+['Lewis H. Morgan, E. B. Tylor e J. Frazer','séc. XIX-XX','c02','Evolucionismo','Unidade psíquica e estágios lineares; sociedades "primitivas" como "museus vivos".'],
+['Perry, Rivers e Elliot Smith','séc. XX','c02','Difusionismo extremo','Toda a civilização teria nascido no Egito Antigo.'],
+['Franz Boas','1858-1942','c02','Antropologia moderna','Critica o método comparativo; cultura no plural; estudo caso a caso. Orientou Freyre.'],
+['Radcliffe-Brown','1881-1955','c02','<i>Os ilhéus andamaneses</i>; <i>Estrutura e função...</i>','Função social: manter e transmitir a força moral da sociedade.'],
+['Bronislaw Malinowski','1884-1942','c02','<i>Argonautas do Pacífico Ocidental</i> (1922)','Observação participante nas Ilhas Trobriand.'],
+['Ferdinand de Saussure','1857-1913','c02','<i>Curso de Linguística Geral</i> (1916)','Língua como sistema de oposições; base do estruturalismo.'],
+['Claude Lévi-Strauss','1908-2009','c02','<i>As estruturas elementares do parentesco</i> (1955)','Ordem inconsciente; tabu do incesto como regra universal que cria alianças.'],
+['Gilberto Freyre','1900-87','c04','<i>Casa-grande & senzala</i> (1933)','Rompe com a eugenia; "democracia racial" (mito).'],
+['Sérgio Buarque de Holanda','1902-82','c04','<i>Raízes do Brasil</i> (1936)','Homem cordial: crítica ao personalismo; perspectiva weberiana.'],
+['Caio Prado Júnior','1907-90','c04','<i>Formação do Brasil contemporâneo</i> (1942)','Sentido da colonização; questão agrária.'],
+['Florestan Fernandes','1920-95','c04','<i>A integração do negro na sociedade de classes</i> (1964)','Marxista; capitalismo dependente; fundo social da questão negra.'],
+['Darcy Ribeiro','1922-97','c04','<i>O povo brasileiro</i> (1995)','Três matrizes; povo novo e velho; ninguendade.'],
+['Marilena Chauí','—','c04','Mito fundador do Brasil','Mito como solução imaginária e repetição; visão do paraíso.'],
+['Aníbal Quijano','1930-2018','c05','Colonialidade do poder','Colonização como processo contínuo, com ideologia racial eurocêntrica.'],
+['Frantz Fanon','1925-61','c05','<i>Pele negra, máscaras brancas</i> (1952)','Alienação colonial; máscaras brancas; humanismo radical.'],
+['Achille Mbembe','1957-','c05','<i>Necropolítica</i>','Estados que gerem a morte de pessoas oprimidas (negras e indígenas).'],
+['Lélia Gonzalez','1935-94','c05','Pretuguês; <i>Racismo e sexismo na cultura brasileira</i>','Tripla opressão (raça, gênero, classe); fundadora do MNU (1978).'],
+['Joaquín Torres-García','1874-1949','c05','<i>América invertida</i> (1943)','Questiona quem define norte e sul; olhar a América a partir de si.'],
+['Auguste Comte','1798-1857','c08','Positivismo','"Ordem e Progresso"; inspirou a República e o darwinismo social.'],
+['Aristóteles e Sepúlveda','—','c08','Escravo por natureza','Justificativas filosóficas e religiosas da escravidão de indígenas e negros.'],
+['Silvio Romero','1851-1914','c08','<i>História da Literatura Brasileira</i>','Defendia o branqueamento por meio da mestiçagem.'],
+['Nina Rodrigues e Gobineau','séc. XIX','c08','Racismo científico','Hierarquia das raças; mestiçagem como "degeneração".'],
+['Theda Skocpol','1947-','c08','Revolução × golpe','Revolução muda a estrutura; golpe fica na esfera política.'],
+['René Dreifuss','1945-2003','c08','Golpe cívico-militar','Golpe de 1964 articulado por militares e setores civis.'],
+['Jessé Souza','—','c08','<i>A elite do atraso</i>','"Ninguém obedece sem razão": poder precisa de legitimação.'],
+['Benjamin Chavis Jr.','—','c09','Racismo ambiental (1981)','Discriminação racial na exposição a riscos ambientais.'],
+['Mahbub ul Haq e Amartya Sen','—','c09','IDH (1990)','Índice de desenvolvimento humano como contraponto ao PIB.'],
+['Conrado Gini','—','c09','Índice de Gini','Mede a desigualdade de renda de 0 a 1.'],
+['Karl Marx e Friedrich Engels','séc. XIX','c09','Luta de classes; mais-valia','Burgueses × proletários; motor da história.'],
+['Florestan Fernandes e Roger Bastide','anos 1950','c09','Pesquisas da Unesco','Cruzaram indicadores e raça; desmontaram a democracia racial.'],
+['Valerio De Stefano','—','c12','Gig / crowd economy (2016)','Nomeou o trabalho por plataformas e internet.'],
+['Ives Gandra Martins Filho','—','c12','Ministro do TST','Sem subordinação, não há vínculo de emprego com aplicativos.'],
+['Ricardo Antunes','—','c12','<i>O privilégio da servidão</i> (2018)','Novo proletariado de serviços na era digital; uberização.']
+];
+</script>
+<script>/* ===== PLATAFORMA — lógica ===== */
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const CAP=Object.fromEntries(CAPS.map(c=>[c.id,c]));
+const capChip=id=>`<span class="chip" style="--cc:var(--${id})">Cap. ${CAP[id].n} · ${esc(CAP[id].curto)}</span>`;
+const L='ABCDE';
+
+/* ----- dados derivados ----- */
+const QS=[];const cnt={};
+QRAW.forEach(r=>{cnt[r[0]]=(cnt[r[0]]||0)+1;QS.push({id:r[0]+'-q'+cnt[r[0]],cap:r[0],base:r[1],fonte:r[2],enun:r[3],alts:[r[4],r[5],r[6],r[7],r[8]],just:r[9]});});
+const CARDL=[];Object.keys(CARDS).forEach(c=>CARDS[c].forEach((x,i)=>CARDL.push({id:c+'-c'+i,cap:c,f:x[0],v:x[1]})));
+const DISCB=Object.fromEntries(DISC.map(d=>[d.id,d]));
+
+/* ----- estado persistente ----- */
+const KEY='soc2_recuperacao_v1';
+const def=()=>({xp:0,cards:{},qs:{},disc:{},read:{},vf:{},days:[],sims:[],theme:''});
+let S=def();
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(def(),JSON.parse(r));}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+load();
+const today=()=>new Date().toISOString().slice(0,10);
+function addXP(n,msg){S.xp+=n;const t=today();if(!S.days.includes(t))S.days.push(t);save();updateTop();toast((msg||'')+' +'+n+' XP');}
+function streak(){const d=new Set(S.days);let n=0;const x=new Date();if(!d.has(x.toISOString().slice(0,10)))x.setDate(x.getDate()-1);while(d.has(x.toISOString().slice(0,10))){n++;x.setDate(x.getDate()-1);}return n;}
+const NIVEIS=[[0,'Observador(a)'],[100,'Etnógrafo(a)'],[250,'Intérprete do Brasil'],[450,'Crítico(a) social'],[700,'Sociólogo(a)'],[1000,'Mestre da Recuperação']];
+function nivel(){let i=0;NIVEIS.forEach((n,k)=>{if(S.xp>=n[0])i=k;});const prox=NIVEIS[i+1];return{i:i+1,nome:NIVEIS[i][1],prox:prox?prox[0]-S.xp:0};}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1700);}
+
+/* ----- domínio: maestria ----- */
+function stats(c){
+  const qs=QS.filter(q=>q.cap===c),cs=CARDL.filter(x=>x.cap===c),ds=DISC.filter(d=>d.cap===c),secs=CAP[c].resumo;
+  const qok=qs.filter(q=>S.qs[q.id]&&S.qs[q.id].ok).length;
+  const cok=cs.filter(x=>S.cards[x.id]&&S.cards[x.id].box>=2).length;
+  const rd=secs.filter((s,i)=>S.read[c+'-'+i]).length;
+  const dsum=ds.reduce((a,d)=>a+((S.disc[d.id]&&S.disc[d.id].score)||0),0);
+  const q=qok/qs.length,k=cok/cs.length,r=rd/secs.length,d=dsum/(6*ds.length);
+  return{qok,qn:qs.length,cok,cn:cs.length,rd,rn:secs.length,dsum,dn:ds.length,q,k,r,d,m:.35*q+.25*k+.2*r+.2*d};
+}
+function pronto(){return Math.round(CAPS.reduce((a,c)=>a+c.peso*stats(c.id).m,0));}
+
+/* ----- ícones ----- */
+const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',book:'<path d="M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0112 0M16 5a3 3 0 010 6M21 20a5 5 0 00-4-4.9"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+
+/* ----- shell ----- */
+function updateTop(){const n=nivel();$('#xpPill').innerHTML=`⭐ ${S.xp} XP<span class="lv"> · Nv ${n.i}</span>`;const s=streak();$('#stPill').innerHTML=`🔥 ${s}`;}
+const view=()=>$('#view');
+function setView(html){const v=view();v.innerHTML=html;window.scrollTo(0,0);const h=v.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');}}
+function nav(active){document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.k===active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+const crumbs=(...p)=>`<nav class="crumbs" aria-label="Você está em">${p.map((x,i)=>i<p.length-1?`<a href="${x[1]}">${x[0]}</a> › `:`<b>${x[0]}</b>`).join('')}</nav>`;
+
+/* ===== INÍCIO ===== */
+function home(){
+  nav('home');const n=nivel(),p=pronto();
+  // sugestão: capítulo com maior ganho potencial
+  const sug=CAPS.slice().sort((a,b)=>(b.peso*(1-stats(b.id).m))-(a.peso*(1-stats(a.id).m)))[0];
+  setView(`
+  <section class="hero" aria-labelledby="h1">
+    <div style="z-index:1">
+      <p class="eyebrow" style="color:rgba(255,255,255,.75)">Sociologia · 2º ano do Ensino Médio</p>
+      <h1 id="h1">Recuperação: você consegue!</h1>
+      <p>Estude os 6 capítulos cobrados, treine com questões no estilo da prova e acompanhe sua evolução.</p>
+      <div class="row" style="margin-top:14px"><a class="btn primary" href="#/estudar/${sug.id}">Começar pelo Cap. ${sug.n}</a><a class="btn" href="#/praticar">Ir para a prática</a></div>
+    </div>
+    <div class="ringwrap"><div class="ring" style="--p:${p}" role="img" aria-label="Preparação estimada: ${p}%"><b>${p}%</b></div>
+      <div><b>Preparação</b><br><span style="opacity:.85">Nível ${n.i} · ${n.nome}</span><br><span style="opacity:.85" class="small">${n.prox?`faltam ${n.prox} XP para subir`:'nível máximo!'}</span></div></div>
+  </section>
+
+  <section class="sec"><p class="eyebrow">Plano sugerido</p>
+    <div class="card row" style="justify-content:space-between"><div><b>Foco de hoje: Cap. ${sug.n} · ${esc(sug.curto)}</b><br><span class="muted small">É onde seu esforço rende mais pontos na prova (vale ${sug.peso} pts).</span></div>
+    <div class="row"><a class="btn sm" href="#/flash/${sug.id}">Flashcards</a><a class="btn sm" href="#/quiz/${sug.id}">Questões</a></div></div></section>
+
+  <section class="sec"><p class="eyebrow">Os 6 capítulos da prova</p>
+    <div class="grid g3">${CAPS.map(c=>{const s=stats(c.id);return `<a class="card cap" style="--cc:var(--${c.id})" href="#/estudar/${c.id}">
+      <span class="num">${c.n}</span><h3>${esc(c.curto)}</h3><span class="muted small">${esc(c.nome)}</span>
+      <div class="bar" style="--w:${Math.round(s.m*100)}%;--cc:var(--${c.id})" role="img" aria-label="Domínio ${Math.round(s.m*100)}%"><i></i></div>
+      <span class="small muted">Domínio ${Math.round(s.m*100)}% · vale ${c.peso} pts</span></a>`}).join('')}</div></section>
+
+  <section class="sec"><p class="eyebrow">Como é a prova</p>
+    <div class="card"><div class="grid g3">
+      <div><b>20 questões</b><br><span class="muted small">10 discursivas (6,0 pts cada, máx. 6 linhas) + 10 objetivas (4,0 pts cada) = 100 pontos.</span></div>
+      <div><b>Texto-base</b><br><span class="muted small">As objetivas trazem fragmento, charge ou cena do cotidiano; é preciso reconhecer o conceito.</span></div>
+      <div><b>Regras</b><br><span class="muted small">Caneta (nada a lápis nem corretivo), sem dispositivos eletrônicos e respostas dentro do espaço.</span></div>
+    </div>
+    <table style="margin-top:12px" aria-label="Distribuição de questões por capítulo"><thead><tr><th>Capítulo</th><th>Discursivas</th><th>Objetivas</th><th>Pontos</th></tr></thead>
+    <tbody>${CAPS.map(c=>`<tr><td>${c.n} · ${esc(c.curto)}</td><td>${c.disc}</td><td>${c.obj}</td><td><b>${c.peso}</b></td></tr>`).join('')}</tbody></table></div></section>
+
+  <section class="sec"><div class="grid g2">
+    <a class="card" style="text-decoration:none;color:inherit" href="#/sim"><h3>📝 Fazer um simulado</h3><p class="muted small" style="margin:0">10 questões objetivas na mesma proporção da prova, com nota final.</p></a>
+    <a class="card" style="text-decoration:none;color:inherit" href="#/jogos"><h3>🎮 Jogar para fixar</h3><p class="muted small" style="margin:0">Ligue os pares, Verdadeiro ou Falso e linhas do tempo.</p></a></div></section>`);
+}
+
+/* ===== ESTUDAR ===== */
+function estudarLista(){
+  nav('estudar');
+  setView(`<h1>Estudar</h1><p class="muted">Resumo organizado de cada capítulo. Abra as seções, leia e marque como lidas.</p>
+  <div class="grid g2">${CAPS.map(c=>{const s=stats(c.id);return `<a class="card cap" style="--cc:var(--${c.id})" href="#/estudar/${c.id}">
+   <span class="num">Cap. ${c.n}</span><h3>${esc(c.nome)}</h3>
+   <div class="bar" style="--w:${Math.round(s.r*100)}%;--cc:var(--${c.id})"><i></i></div><span class="small muted">${s.rd} de ${s.rn} seções lidas · ${c.resumo.length} tópicos</span></a>`}).join('')}</div>`);
+}
+function estudar(id){
+  const c=CAP[id];if(!c)return estudarLista();nav('estudar');
+  setView(`${crumbs(['Estudar','#/estudar'],['Cap. '+c.n,''])}
+  <div class="row" style="margin-bottom:6px">${capChip(id)}<span class="chip" style="--cc:var(--muted)">vale ${c.peso} pts</span></div>
+  <h1>${esc(c.nome)}</h1>
+  <div class="tip"><b class="t">💡 Dica para a prova</b><br>${c.dica}</div>
+  <div id="secs">${c.resumo.map((s,i)=>secHtml(id,s,i)).join('')}</div>
+  <div class="sec"><p class="eyebrow">Agora pratique este capítulo</p><div class="row">
+   <a class="btn primary" href="#/flash/${id}">🃏 Flashcards</a><a class="btn" href="#/quiz/${id}">✅ Questões</a><a class="btn" href="#/disc">✍️ Discursivas</a><a class="btn" href="#/jogo/pares/${id}">🎮 Ligue os pares</a></div></div>`);
+  $('#secs').addEventListener('click',e=>{const b=e.target.closest('[data-read]');if(!b)return;e.preventDefault();const k=b.dataset.read;
+    if(S.read[k]){delete S.read[k];}else{S.read[k]=1;addXP(5,'Seção lida!');}save();
+    b.closest('details').querySelector('.check').classList.toggle('on',!!S.read[k]);b.textContent=S.read[k]?'✓ Lida (desmarcar)':'Marcar como lida';});
+}
+function secHtml(cid,s,i){const k=cid+'-'+i;return `<details class="acc" ${i===0?'open':''}><summary><span class="check ${S.read[k]?'on':''}">✓</span>${esc(s.t)}</summary>
+  <div class="body"><ul>${s.i.map(x=>`<li>${x}</li>`).join('')}</ul><div style="margin-top:12px"><button class="btn sm" data-read="${k}">${S.read[k]?'✓ Lida (desmarcar)':'Marcar como lida'}</button></div></div></details>`;}
+
+/* ===== PRATICAR (hub) ===== */
+function praticar(){
+  nav('praticar');
+  const due=CARDL.filter(x=>isDue(x)).length;
+  setView(`<h1>Praticar</h1><p class="muted">Quanto mais você pratica, mais o conteúdo fica na memória. Escolha um modo:</p>
+  <div class="grid g2">
+   <a class="card" style="text-decoration:none;color:inherit" href="#/flash/all"><h2>🃏 Flashcards</h2><p class="muted small">${CARDL.length} cartões com repetição espaçada. <b>${due} para revisar agora.</b></p></a>
+   <a class="card" style="text-decoration:none;color:inherit" href="#/quiz/all"><h2>✅ Questões objetivas</h2><p class="muted small">${QS.length} questões com texto-base e explicação. Escolha o capítulo.</p></a>
+   <a class="card" style="text-decoration:none;color:inherit" href="#/sim"><h2>📝 Simulado</h2><p class="muted small">10 questões na proporção da prova, nota final de 0 a 40 pontos.</p></a>
+   <a class="card" style="text-decoration:none;color:inherit" href="#/disc"><h2>✍️ Discursivas</h2><p class="muted small">${DISC.length} questões para escrever em até 6 linhas e se autoavaliar pelos critérios.</p></a>
+   <a class="card" style="text-decoration:none;color:inherit" href="#/jogos"><h2>🎮 Jogos</h2><p class="muted small">Ligue os pares, Verdadeiro ou Falso relâmpago e linhas do tempo.</p></a>
+   <a class="card" style="text-decoration:none;color:inherit" href="#/autores"><h2>👥 Quem é quem</h2><p class="muted small">Autores, obras e ideias-chave para consultar rápido.</p></a>
+  </div>`);
+}
+function chapPicker(base,cur){return `<div class="row" role="group" aria-label="Filtrar por capítulo" style="margin:12px 0"><a class="chip filter" aria-pressed="${cur==='all'}" href="#/${base}/all">Todos</a>${CAPS.map(c=>`<a class="chip filter" aria-pressed="${cur===c.id}" href="#/${base}/${c.id}">Cap. ${c.n}</a>`).join('')}</div>`;}
+
+/* ===== FLASHCARDS (Leitner) ===== */
+const INTERV=[0,1,3,7,14];
+function isDue(x){const s=S.cards[x.id];return !s||!s.next||s.next<=today();}
+let F=null;
+function flash(cap){
+  nav('praticar');cap=cap||'all';
+  let pool=CARDL.filter(x=>cap==='all'||x.cap===cap);
+  const due=pool.filter(isDue);
+  F={cap,queue:rnd(due.length?due:pool),i:0,ok:0,again:0,flip:false,all:!due.length};
+  flashRender();
+}
+function flashRender(){
+  const t=`${crumbs(['Praticar','#/praticar'],['Flashcards',''])}<h1>Flashcards</h1>${chapPicker('flash',F.cap)}`;
+  if(F.i>=F.queue.length){
+    setView(`${t}<div class="card" style="text-align:center"><div style="font-size:2.4rem">🎉</div><h2>Sessão concluída!</h2><p>Você sabia <b>${F.ok}</b> e precisa rever <b>${F.again}</b>.</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" id="again">Nova rodada</button><a class="btn" href="#/praticar">Voltar</a></div></div>`);
+    $('#again').onclick=()=>flash(F.cap);return;}
+  const x=F.queue[F.i],c=CAP[x.cap];
+  setView(`${t}<div class="prog"><span class="small muted">${F.i+1}/${F.queue.length}</span><div class="bar" style="--w:${F.i/F.queue.length*100}%"><i></i></div></div>
+  ${F.all?'<p class="small muted">Nenhum cartão vencido neste filtro: revisando todos.</p>':''}
+  <div class="fc-wrap" style="--cc:var(--${x.cap})"><button class="fc ${F.flip?'flip':''}" id="fc" aria-label="Virar cartão" aria-live="polite">
+    <span class="face"><span class="chip" style="--cc:var(--${x.cap})">Cap. ${c.n}</span><span style="font-family:var(--serif);font-weight:600">${esc(x.f)}</span><span class="hint">toque para ver a resposta</span></span>
+    <span class="face back"><span class="small muted">Resposta</span><span>${x.v}</span></span></button></div>
+  <div class="row" style="justify-content:center;visibility:${F.flip?'visible':'hidden'}" id="fcb"><button class="btn bad" id="no">↺ Preciso rever</button><button class="btn ok" id="yes">✓ Eu sabia!</button></div>`);
+  const fc=$('#fc');fc.onclick=()=>{F.flip=!F.flip;fc.classList.toggle('flip',F.flip);$('#fcb').style.visibility=F.flip?'visible':'hidden';};
+  const rate=ok=>{const s=S.cards[x.id]||{box:0};
+    if(ok){s.box=Math.min(4,s.box+1);F.ok++;}else{s.box=0;F.again++;if(!x._re){x._re=1;F.queue.push(x);}}
+    const d=new Date();d.setDate(d.getDate()+INTERV[s.box]);s.next=s.box===0?today():d.toISOString().slice(0,10);S.cards[x.id]=s;save();
+    if(ok)addXP(3);F.i++;F.flip=false;flashRender();};
+  $('#yes').onclick=()=>rate(true);$('#no').onclick=()=>rate(false);
+}
+
+/* ===== QUESTÕES / SIMULADO ===== */
+let Z=null;
+function quiz(cap){
+  nav('praticar');cap=cap||'all';
+  const pool=QS.filter(q=>cap==='all'||q.cap===cap);
+  // prioriza as que ainda não acertou
+  const pend=pool.filter(q=>!(S.qs[q.id]&&S.qs[q.id].ok)),done=pool.filter(q=>S.qs[q.id]&&S.qs[q.id].ok);
+  Z={mode:'treino',cap,list:rnd(pend).concat(rnd(done)),i:0,ans:[]};
+  quizRender();
+}
+function sim(){
+  nav('praticar');
+  let l=[];CAPS.forEach(c=>{l=l.concat(rnd(QS.filter(q=>q.cap===c.id)).slice(0,c.obj));});
+  Z={mode:'sim',cap:'all',list:rnd(l),i:0,ans:[],t0:Date.now()};
+  quizRender();
+}
+function prepQ(q){if(!q._o)q._o=rnd([0,1,2,3,4]);return q._o;}
+function quizRender(){
+  const sm=Z.mode==='sim';
+  const head=`${crumbs(['Praticar','#/praticar'],[sm?'Simulado':'Questões',''])}<h1>${sm?'Simulado':'Questões objetivas'}</h1>${sm?'':chapPicker('quiz',Z.cap)}`;
+  if(Z.i>=Z.list.length)return quizEnd(head);
+  const q=Z.list[Z.i];q._o=null;const o=prepQ(q);const a=Z.ans[Z.i];
+  const done=a!=null&&!sm;
+  setView(`${head}<div class="prog"><span class="small muted">Questão ${Z.i+1}/${Z.list.length}</span><div class="bar" style="--w:${Z.i/Z.list.length*100}%"><i></i></div></div>
+  <div class="card" style="--cc:var(--${q.cap})"><div class="row">${capChip(q.cap)}<span class="chip" style="--cc:var(--muted)">4,0 pts</span></div>
+   <div class="qbase">${esc(q.base)}<cite>${esc(q.fonte)}</cite></div>
+   <p><b>${esc(q.enun)}</b></p>
+   <div class="alts" role="group" aria-label="Alternativas">${o.map((k,j)=>`<button class="alt" data-j="${j}"><span class="l">${L[j]}</span><span>${esc(q.alts[k])}</span></button>`).join('')}</div>
+   <div id="fb" aria-live="polite"></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn primary" id="nx" disabled>${Z.i===Z.list.length-1?'Finalizar':'Próxima'} →</button></div></div>`);
+  const btns=[...document.querySelectorAll('.alt')];
+  btns.forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j;const right=o[j]===0;
+    if(sm){Z.ans[Z.i]=j;btns.forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#nx').disabled=false;return;}
+    if(Z.ans[Z.i]!=null)return;Z.ans[Z.i]=j;
+    btns.forEach(x=>{x.disabled=true;if(o[+x.dataset.j]===0)x.classList.add('right');});if(!right)b.classList.add('wrong');
+    const prev=S.qs[q.id]||{n:0};const first=!prev.ok;S.qs[q.id]={ok:right,n:prev.n+1};save();
+    $('#fb').innerHTML=`<div class="fb ${right?'ok':'no'}"><b>${right?'✓ Correto!':'✗ Não foi dessa vez.'}</b> ${q.just}</div>`;
+    if(right)addXP(first?10:2,'Acertou!');
+    $('#nx').disabled=false;
+  });
+  $('#nx').onclick=()=>{Z.i++;quizRender();};
+}
+function quizEnd(head){
+  const sm=Z.mode==='sim';let ok=0;const by={};
+  Z.list.forEach((q,i)=>{const a=Z.ans[i];const r=a!=null&&q._o[a]===0;if(r)ok++;by[q.cap]=by[q.cap]||{o:0,n:0};by[q.cap].n++;if(r)by[q.cap].o++;
+    if(sm){const p=S.qs[q.id]||{n:0};S.qs[q.id]={ok:r,n:p.n+1};}});
+  if(sm){const pts=ok*4,max=Z.list.length*4;S.sims.push({d:today(),ok,n:Z.list.length,pts});save();addXP(ok*5,'Simulado concluído!');}
+  const pts=ok*4,max=Z.list.length*4,pc=Math.round(ok/Z.list.length*100);
+  const msg=pc>=70?'Excelente! Continue revisando os pontos fracos.':pc>=50?'Bom caminho! Revise as questões erradas.':'Calma: releia os resumos e refaça os flashcards.';
+  setView(`${head}<div class="card" style="text-align:center"><div style="font-size:2.4rem">${pc>=70?'🏆':'📈'}</div><h2>${sm?'Resultado do simulado':'Fim da sessão'}</h2>
+   <div class="score">${ok}/${Z.list.length} <span class="muted" style="font-size:1rem">· ${pts} de ${max} pts</span></div><p>${msg}</p>
+   <div class="row" style="justify-content:center">${Object.keys(by).map(c=>`<span class="chip" style="--cc:var(--${c})">Cap. ${CAP[c].n}: ${by[c].o}/${by[c].n}</span>`).join('')}</div>
+   <div class="row" style="justify-content:center;margin-top:14px"><button class="btn primary" id="rp">${sm?'Novo simulado':'Mais questões'}</button><a class="btn" href="#/praticar">Voltar</a></div></div>
+   ${sm?`<h2 style="margin-top:22px">Revisão</h2>${Z.list.map((q,i)=>{const a=Z.ans[i],r=a!=null&&q._o[a]===0;return `<details class="acc"><summary><span class="check ${r?'on':''}">${r?'✓':'✗'}</span>Questão ${i+1} · Cap. ${CAP[q.cap].n}</summary><div class="body"><div class="qbase">${esc(q.base)}</div><p><b>${esc(q.enun)}</b></p><p>Sua resposta: ${a!=null?esc(q.alts[q._o[a]]):'<i>em branco</i>'}</p><p><b>Correta:</b> ${esc(q.alts[0])}</p><div class="fb ${r?'ok':'no'}">${q.just}</div></div></details>`}).join('')}`:''}`);
+  $('#rp').onclick=()=>sm?sim():quiz(Z.cap);
+}
+
+/* ===== DISCURSIVAS ===== */
+let DQ=null;
+function discLista(){
+  nav('praticar');
+  setView(`${crumbs(['Praticar','#/praticar'],['Discursivas',''])}<h1>Questões discursivas</h1>
+  <p class="muted">Na prova são 10 discursivas de 6,0 pontos, com até 6 linhas. Aqui você escreve, compara com a resposta esperada e se autoavalia (cada critério vale 2,0).</p>
+  <div class="row"><a class="btn primary" href="#/disc/sorteio">🎲 Sortear 10 como na prova</a></div>
+  ${CAPS.map(c=>`<div class="sec"><div class="row">${capChip(c.id)}</div>${DISC.filter(d=>d.cap===c.id).map(d=>{const s=S.disc[d.id];return `<a class="card" style="margin-top:10px;display:block;text-decoration:none;color:inherit;border-left:6px solid var(--${c.id})" href="#/disc/${d.id}"><div class="row" style="justify-content:space-between"><span>${esc(d.enun)}</span><span class="chip" style="--cc:${s&&s.score!=null?'var(--ok)':'var(--muted)'}">${s&&s.score!=null?s.score.toFixed(1)+'/6,0':'não feita'}</span></div></a>`}).join('')}</div>`).join('')}`);
+}
+function discSorteio(){
+  let ids=[];CAPS.forEach(c=>{ids=ids.concat(rnd(DISC.filter(d=>d.cap===c.id)).slice(0,c.disc).map(d=>d.id));});
+  DQ={ids:rnd(ids),i:0,scores:[]};discOne(DQ.ids[0],true);
+}
+function discOne(id,inQ){
+  nav('praticar');const d=DISCB[id];if(!d)return discLista();
+  const st=S.disc[id]||{};let shown=false;
+  setView(`${crumbs(['Praticar','#/praticar'],['Discursivas','#/disc'],[inQ?`Sorteio ${DQ.i+1}/${DQ.ids.length}`:'Questão',''])}
+  <div class="row">${capChip(d.cap)}<span class="chip" style="--cc:var(--muted)">6,0 pts · máx. 6 linhas</span></div>
+  <h1 style="font-size:1.3rem;margin-top:10px">${esc(d.enun)}</h1>
+  <label for="ta" class="small muted">Escreva sua resposta (uma boa resposta de 6 linhas tem cerca de 60 a 80 palavras):</label>
+  <textarea id="ta" placeholder="Digite aqui...">${esc(st.text||'')}</textarea>
+  <div class="row" style="justify-content:space-between;margin:8px 0"><span class="small muted" id="wc"></span><button class="btn primary" id="rev">Comparar com a resposta esperada</button></div>
+  <div id="res"></div>`);
+  const ta=$('#ta'),wc=$('#wc');
+  const upd=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' palavras'+(n>85?' — cuidado: acima do espaço de 6 linhas':'');wc.style.color=n>85?'var(--bad)':'';};
+  ta.oninput=()=>{upd();S.disc[id]=Object.assign(S.disc[id]||{},{text:ta.value});save();};upd();
+  $('#rev').onclick=()=>{
+    if(shown)return;shown=true;$('#rev').disabled=true;const txt=ta.value.toLowerCase();
+    const hit=d.crit.map(c=>c[1].some(k=>txt.includes(k.toLowerCase())));
+    $('#res').innerHTML=`<h2>Resposta esperada</h2><p class="muted small">Marcamos automaticamente os critérios em que encontramos palavras-chave da sua resposta. Confira com honestidade e ajuste: você pode expressar as ideias com outras palavras.</p>
+    ${d.crit.map((c,i)=>`<label class="crit ${hit[i]?'hit':''}"><input type="checkbox" data-i="${i}" ${hit[i]?'checked':''}><span><b>Critério ${i+1} (2,0 pts)</b><br>${esc(c[0])}</span></label>`).join('')}
+    <div class="card row" style="justify-content:space-between;margin-top:12px"><div>Sua nota estimada: <span class="score" id="sc">0,0</span> <span class="muted">/ 6,0</span></div><button class="btn ok" id="sv">Salvar nota</button></div>
+    <div id="nxt"></div>`;
+    const calc=()=>{const n=[...document.querySelectorAll('.crit input')].filter(x=>x.checked).length*2;$('#sc').textContent=n.toFixed(1).replace('.',',');return n;};
+    document.querySelectorAll('.crit input').forEach(x=>x.onchange=()=>{x.closest('.crit').classList.toggle('hit',x.checked);calc();});calc();
+    $('#sv').onclick=()=>{const n=calc();const prev=S.disc[id]||{};const first=prev.score==null;S.disc[id]=Object.assign(prev,{score:n,text:ta.value});save();addXP(first?8+n*2:2,'Nota salva!');
+      $('#sv').disabled=true;
+      if(inQ){DQ.scores[DQ.i]=n;const last=DQ.i>=DQ.ids.length-1;$('#nxt').innerHTML=`<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn primary" id="nq">${last?'Ver resultado':'Próxima'} →</button></div>`;
+        $('#nq').onclick=()=>{if(last){discSorteioFim();}else{DQ.i++;discOne(DQ.ids[DQ.i],true);}};}
+      else $('#nxt').innerHTML=`<div class="row" style="margin-top:12px"><a class="btn" href="#/disc">← Todas as discursivas</a></div>`;};
+  };
+}
+function discSorteioFim(){const t=DQ.scores.reduce((a,b)=>a+(b||0),0);
+  setView(`${crumbs(['Praticar','#/praticar'],['Discursivas','#/disc'],['Resultado',''])}<div class="card" style="text-align:center"><div style="font-size:2.4rem">✍️</div><h2>Discursivas concluídas</h2><div class="score">${t.toFixed(1).replace('.',',')} <span class="muted" style="font-size:1rem">de ${(DQ.ids.length*6).toFixed(1).replace('.',',')} pts</span></div>
+  <p>Some a nota das objetivas do simulado e você terá uma ideia do seu resultado final (100 pts).</p><div class="row" style="justify-content:center"><a class="btn primary" href="#/disc/sorteio">Sortear de novo</a><a class="btn" href="#/disc">Voltar</a></div></div>`);}
+
+/* ===== JOGOS ===== */
+function jogos(){
+  nav('praticar');
+  setView(`${crumbs(['Praticar','#/praticar'],['Jogos',''])}<h1>Jogos</h1>
+  <div class="sec"><h2>🔗 Ligue os pares</h2><p class="muted small">Conecte cada termo à sua definição.</p><div class="row">${CAPS.map(c=>`<a class="chip filter" style="--cc:var(--${c.id})" aria-pressed="false" href="#/jogo/pares/${c.id}">Cap. ${c.n}</a>`).join('')}</div></div>
+  <div class="sec"><h2>⚡ Verdadeiro ou Falso relâmpago</h2><p class="muted small">10 afirmações por rodada, com explicação.</p><div class="row"><a class="chip filter" aria-pressed="false" href="#/jogo/vf/all">Todos os capítulos</a>${CAPS.map(c=>`<a class="chip filter" aria-pressed="false" href="#/jogo/vf/${c.id}">Cap. ${c.n}</a>`).join('')}</div></div>
+  <div class="sec"><h2>⏳ Linha do tempo</h2><p class="muted small">Coloque os acontecimentos e obras em ordem.</p><div class="row">${TEMPOS.map((t,i)=>`<a class="chip filter" aria-pressed="false" href="#/jogo/tempo/${i}">${esc(t.t)}</a>`).join('')}</div></div>`);
+}
+function pares(cap){
+  nav('praticar');const set=PARES[cap]||PARES.c02;cap=PARES[cap]?cap:'c02';
+  const L1=rnd(set.map((p,i)=>[p[0],i])),R1=rnd(set.map((p,i)=>[p[1],i]));let sel=null,erros=0,ok=0;
+  setView(`${crumbs(['Jogos','#/jogos'],['Ligue os pares',''])}<div class="row">${capChip(cap)}</div><h1>Ligue os pares</h1><p class="muted small">Toque em um termo e depois na definição correspondente.</p>
+  <div class="row small" style="margin-bottom:8px"><span>Acertos: <b id="ac">0</b>/${set.length}</span><span>Erros: <b id="er">0</b></span></div>
+  <div class="pairs"><div id="pl">${L1.map(x=>`<button class="pbtn" data-i="${x[1]}" style="margin-bottom:10px"><b>${esc(x[0])}</b></button>`).join('')}</div><div id="pr">${R1.map(x=>`<button class="pbtn" data-i="${x[1]}" style="margin-bottom:10px">${esc(x[0])}</button>`).join('')}</div></div><div id="pf"></div>`);
+  const clear=()=>document.querySelectorAll('#pl .pbtn.sel').forEach(b=>b.classList.remove('sel'));
+  $('#pl').onclick=e=>{const b=e.target.closest('.pbtn');if(!b||b.classList.contains('done'))return;clear();b.classList.add('sel');sel=b;};
+  $('#pr').onclick=e=>{const b=e.target.closest('.pbtn');if(!b||b.classList.contains('done')||!sel)return;
+    if(sel.dataset.i===b.dataset.i){sel.classList.remove('sel');sel.classList.add('done');b.classList.add('done');sel=null;ok++;$('#ac').textContent=ok;
+      if(ok===set.length){const xp=Math.max(5,20-erros*3);addXP(xp,'Jogo completo!');$('#pf').innerHTML=`<div class="card" style="text-align:center;margin-top:14px"><h2>🎉 Todos os pares ligados!</h2><p>${erros} erro(s).</p><div class="row" style="justify-content:center"><button class="btn primary" onclick="location.reload()">Jogar de novo</button><a class="btn" href="#/jogos">Outros jogos</a></div></div>`;}}
+    else{erros++;$('#er').textContent=erros;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),400);}};
+}
+let V=null;
+function vfGame(cap){
+  nav('praticar');cap=cap||'all';
+  V={cap,list:rnd(VF.filter(x=>cap==='all'||x[0]===cap)).slice(0,10),i:0,ok:0};vfRender();
+}
+function vfRender(){
+  const head=`${crumbs(['Jogos','#/jogos'],['Verdadeiro ou Falso',''])}<h1>Verdadeiro ou Falso</h1>${chapPicker('jogo/vf',V.cap)}`;
+  if(V.i>=V.list.length){const xp=V.ok*3;addXP(xp,'Rodada concluída!');
+    setView(`${head}<div class="card" style="text-align:center"><div style="font-size:2.4rem">⚡</div><h2>${V.ok} de ${V.list.length} certas</h2><div class="row" style="justify-content:center"><button class="btn primary" id="rp">Outra rodada</button><a class="btn" href="#/jogos">Outros jogos</a></div></div>`);$('#rp').onclick=()=>vfGame(V.cap);return;}
+  const x=V.list[V.i];
+  setView(`${head}<div class="prog"><span class="small muted">${V.i+1}/${V.list.length}</span><div class="bar" style="--w:${V.i/V.list.length*100}%"><i></i></div></div>
+   <div class="card" style="--cc:var(--${x[0]})">${capChip(x[0])}<p style="font:600 1.2rem var(--serif);margin:12px 0">${esc(x[1])}</p>
+   <div class="vf"><button class="btn ok" data-a="1">✓ Verdadeiro</button><button class="btn bad" data-a="0">✗ Falso</button></div><div id="fb" aria-live="polite"></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn primary" id="nx" disabled>Próxima →</button></div></div>`);
+  document.querySelectorAll('.vf .btn').forEach(b=>b.onclick=()=>{const a=b.dataset.a==='1';const r=a===x[2];if(r)V.ok++;
+    document.querySelectorAll('.vf .btn').forEach(z=>z.disabled=true);
+    $('#fb').innerHTML=`<div class="fb ${r?'ok':'no'}"><b>${r?'✓ Certo!':'✗ Ops!'}</b> A afirmação é <b>${x[2]?'verdadeira':'falsa'}</b>. ${x[3]}</div>`;$('#nx').disabled=false;});
+  $('#nx').onclick=()=>{V.i++;vfRender();};
+}
+function tempo(i){
+  nav('praticar');i=+i||0;const T=TEMPOS[i]||TEMPOS[0];
+  let ord=rnd(T.itens.map((x,k)=>k));let tries=0;
+  const draw=(res)=>{setView(`${crumbs(['Jogos','#/jogos'],['Linha do tempo',''])}<h1>${esc(T.t)}</h1>
+   <div class="row" style="margin:8px 0">${TEMPOS.map((t,k)=>`<a class="chip filter" aria-pressed="${k===i}" href="#/jogo/tempo/${k}">${esc(t.t)}</a>`).join('')}</div>
+   <p class="muted small">Use as setas para ordenar do mais antigo ao mais recente.</p>
+   <div id="tl">${ord.map((k,p)=>`<div class="tl ${res?(k===p?'ok':'no'):''}"><div class="t">${res&&k!==p?'':''}<b>${esc(T.itens[k][1])}</b>${res&&k===p?`<br><span class="small muted">${esc(T.itens[k][0])}</span>`:''}</div>
+     <button class="btn sm" data-m="${p}" data-d="-1" aria-label="Subir" ${p===0?'disabled':''}>▲</button><button class="btn sm" data-m="${p}" data-d="1" aria-label="Descer" ${p===ord.length-1?'disabled':''}>▼</button></div>`).join('')}</div>
+   <div class="row" style="margin-top:12px"><button class="btn primary" id="ck">Verificar ordem</button><button class="btn" id="sh">Ver resposta</button></div><div id="fb" aria-live="polite"></div>`);
+   $('#tl').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const p=+b.dataset.m,d=+b.dataset.d;[ord[p],ord[p+d]]=[ord[p+d],ord[p]];draw(false);};
+   $('#ck').onclick=()=>{tries++;const right=ord.every((k,p)=>k===p);draw(true);$('#fb').innerHTML=right?`<div class="fb ok"><b>✓ Ordem perfeita!</b></div>`:`<div class="fb no">Algumas posições estão erradas (em vermelho). Tente de novo!</div>`;if(right&&!T._d){T._d=1;addXP(Math.max(5,15-tries*2),'Linha do tempo!');}};
+   $('#sh').onclick=()=>{ord=T.itens.map((x,k)=>k);draw(true);$('#fb').innerHTML=`<div class="fb ok"><b>Ordem correta:</b><br>${T.itens.map(x=>`${esc(x[0])} — ${esc(x[1])}`).join('<br>')}</div>`;};};
+  draw(false);
+}
+
+/* ===== QUEM É QUEM ===== */
+function autores(){
+  nav('autores');let q='',cf='all';
+  setView(`<h1>Quem é quem</h1><p class="muted">Consulte autores, obras e ideias-chave. Digite um nome ou conceito.</p>
+  <label class="sr" for="bs">Buscar</label><input type="search" id="bs" placeholder="Ex.: Fanon, ninguendade, observação participante...">
+  <div class="row" style="margin:12px 0" id="af"><button class="chip filter" aria-pressed="true" data-c="all">Todos</button>${CAPS.map(c=>`<button class="chip filter" aria-pressed="false" data-c="${c.id}">Cap. ${c.n}</button>`).join('')}</div><div class="grid g2" id="al"></div>`);
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const draw=()=>{const l=AUTORES.filter(a=>(cf==='all'||a[2]===cf)&&(!q||norm(a.join(' ').replace(/<[^>]+>/g,'')).includes(norm(q))));
+    $('#al').innerHTML=l.length?l.map(a=>`<div class="card autor" style="--cc:var(--${a[2]})"><div>${capChip(a[2])}</div><h3>${a[0]} <span class="muted small">${a[1]}</span></h3><div class="small"><b>${a[3]}</b></div><div class="small muted">${a[4]}</div></div>`).join(''):'<p class="muted">Nada encontrado.</p>';};
+  $('#bs').oninput=e=>{q=e.target.value.trim();draw();};
+  $('#af').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cf=b.dataset.c;document.querySelectorAll('#af .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();};
+  draw();
+}
+
+/* ===== PROGRESSO ===== */
+function progresso(){
+  nav('progresso');const n=nivel(),p=pronto();
+  const B=[['🌱','Primeiros passos',S.xp>0],['📖','Leitor: 10 seções lidas',Object.keys(S.read).length>=10],['🎯','10 questões certas',Object.values(S.qs).filter(x=>x.ok).length>=10],['🃏','20 cartões dominados',Object.values(S.cards).filter(x=>x.box>=2).length>=20],['✍️','3 discursivas avaliadas',Object.values(S.disc).filter(x=>x.score!=null).length>=3],['🔥','3 dias seguidos',streak()>=3],['📝','Simulado ≥ 70%',S.sims.some(s=>s.ok/s.n>=.7)],['👑','Domínio 80% em um capítulo',CAPS.some(c=>stats(c.id).m>=.8)]];
+  setView(`<h1>Meu progresso</h1>
+  <div class="grid g3"><div class="card"><p class="eyebrow">Preparação estimada</p><div class="score">${p}%</div><div class="bar" style="--w:${p}%"><i></i></div></div>
+   <div class="card"><p class="eyebrow">Nível</p><div class="score">${n.i}</div><span class="muted small">${n.nome} · ${S.xp} XP</span></div>
+   <div class="card"><p class="eyebrow">Sequência</p><div class="score">🔥 ${streak()}</div><span class="muted small">dia(s) seguidos de estudo</span></div></div>
+  <div class="sec"><h2>Por capítulo</h2><div class="grid">${CAPS.map(c=>{const s=stats(c.id);return `<div class="card" style="border-left:6px solid var(--${c.id})"><div class="row" style="justify-content:space-between"><b>Cap. ${c.n} · ${esc(c.curto)}</b><span class="chip" style="--cc:var(--${c.id})">${Math.round(s.m*100)}%</span></div>
+   <div class="bar" style="--w:${s.m*100}%;--cc:var(--${c.id});margin:8px 0"><i></i></div>
+   <div class="small muted">Leitura ${s.rd}/${s.rn} · Questões ${s.qok}/${s.qn} · Cartões ${s.cok}/${s.cn} · Discursivas ${s.dsum.toFixed(0)}/${s.dn*6} pts</div></div>`}).join('')}</div></div>
+  <div class="sec"><h2>Conquistas</h2><div class="badges">${B.map(b=>`<div class="badge ${b[2]?'on':''}"><span class="e">${b[0]}</span><b class="small">${b[1]}</b></div>`).join('')}</div></div>
+  <div class="sec"><h2>Simulados</h2>${S.sims.length?`<div class="card"><table><thead><tr><th>Data</th><th>Acertos</th><th>Pontos (de 40)</th></tr></thead><tbody>${S.sims.slice().reverse().map(s=>`<tr><td>${s.d.split('-').reverse().join('/')}</td><td>${s.ok}/${s.n}</td><td><b>${s.pts}</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nenhum simulado feito ainda. <a href="#/sim">Fazer agora</a>.</p>'}</div>
+  <div class="sec"><button class="btn sm ghost" id="rst">Apagar meu progresso neste aparelho</button></div>`);
+  $('#rst').onclick=()=>{if(confirm('Apagar todo o progresso salvo neste aparelho?')){S=def();save();progresso();updateTop();}};
+}
+
+/* ===== ROTEADOR ===== */
+function route(){
+  const h=(location.hash||'#/home').replace(/^#\/?/,'').split('/');const [a,b,c]=h;
+  try{
+    if(a==='estudar')return b?estudar(b):estudarLista();
+    if(a==='praticar')return praticar();
+    if(a==='flash')return flash(b);
+    if(a==='quiz')return quiz(b);
+    if(a==='sim')return sim();
+    if(a==='disc')return b==='sorteio'?discSorteio():b?discOne(b):discLista();
+    if(a==='jogos')return jogos();
+    if(a==='jogo'){if(b==='pares')return pares(c);if(b==='vf')return vfGame(c);if(b==='tempo')return tempo(c);return jogos();}
+    if(a==='autores')return autores();
+    if(a==='progresso')return progresso();
+    return home();
+  }catch(e){console.error(e);setView('<h1>Ops!</h1><p>Algo deu errado. <a href="#/home">Voltar ao início</a>.</p>');}
+}
+function init(){
+  document.documentElement.dataset.theme=S.theme||'';if(!S.theme)document.documentElement.removeAttribute('data-theme');
+  $('#nav').innerHTML=[['home','Início','home'],['estudar','Estudar','book'],['praticar','Praticar','target'],['autores','Autores','users'],['progresso','Progresso','chart']].map(x=>`<li><a href="#/${x[0]==='home'?'home':x[0]}" data-k="${x[0]}">${ico(x[2])}<span>${x[1]}</span></a></li>`).join('');
+  $('#theme').onclick=()=>{const dark=matchMedia('(prefers-color-scheme: dark)').matches;const cur=document.documentElement.dataset.theme||(dark?'dark':'light');S.theme=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;save();};
+  updateTop();window.addEventListener('hashchange',route);route();
+}
+document.addEventListener('DOMContentLoaded',init);
+})();
+</script>
+</body>
+</html>
